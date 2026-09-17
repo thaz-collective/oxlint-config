@@ -1,6 +1,6 @@
 {
   "name": "@thaz/oxlint-config",
-  "version": "1.0.0-rc.2",
+  "version": "1.0.0-rc.3",
   "description": "Oxlint configuration for applications and libraries in the thaz collective namespace",
   "keywords": [
     "config",
@@ -41,8 +41,8 @@
     "taze:patch": "vpx taze@latest patch -Ilwr --maturity-period 3"
   },
   "devDependencies": {
-    "@thaz/oxfmt-config": "catalog:",
-    "@thaz/typescript-config": "catalog:",
+    "@thaz/oxfmt-config": "file:/home/maethron/codingProjects/thazCollective/oxfmt-config/thaz-oxfmt-config-1.0.0-rc.4.tgz",
+    "@thaz/typescript-config": "file:/home/maethron/codingProjects/thazCollective/typescript-config/thaz-typescript-config-1.0.0-rc.3.tgz",
     "@types/node": "catalog:",
     "oxlint": "catalog:",
     "oxlint-tsgolint": "catalog:",
@@ -52,11 +52,21 @@
     "vite-plus": "catalog:"
   },
   "peerDependencies": {
-    "oxlint": "^1.72.0",
+    "oxlint": "^1.82.0",
     "oxlint-tsgolint": "^7.0.2001"
   },
-  "engines": {
-    "node": ">=24"
-  },
-  "packageManager": "pnpm@11.21.0"
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.4.1",
+      "onFail": "download"
+    },
+    "runtime": [
+      {
+        "name": "node",
+        "version": "24.21.0",
+        "onFail": "warn"
+      }
+    ]
+  }
 }

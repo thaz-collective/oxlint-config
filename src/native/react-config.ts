@@ -6,8 +6,12 @@ import { defineConfig } from 'oxlint';
 export const reactCorrectnessConfig = defineConfig({
   plugins: ['react', 'react-perf'],
   rules: {
+    // 'react/error-boundaries': 'off',
     // 'react/exhaustive-deps': 'off',
     // 'react/forward-ref-uses-ref': 'off',
+    // 'react/globals': 'off',
+    // 'react/immutability': 'off',
+    // 'react/incompatible-library': 'off',
     // 'react/jsx-key': 'off',
     // 'react/jsx-no-duplicate-props': 'off',
     // 'react/jsx-no-undef': 'off',
@@ -24,7 +28,15 @@ export const reactCorrectnessConfig = defineConfig({
     // 'react/no-this-in-sfc': 'off',
     // 'react/no-unsafe': 'off',
     // 'react/no-will-update-set-state': 'off',
+    // 'react/preserve-manual-memoization': 'off',
+    // 'react/purity': 'off',
+    // 'react/refs': 'off',
+    // 'react/set-state-in-effect': 'off',
+    // 'react/set-state-in-render': 'off',
+    // 'react/static-components': 'off',
+    // 'react/use-memo': 'off',
     // 'react/void-dom-elements-no-children': 'off',
+    // 'react/void-use-memo': 'off',
   },
 });
 
@@ -34,7 +46,6 @@ export const reactCorrectnessConfig = defineConfig({
 export const reactNurseryConfig = defineConfig({
   plugins: ['react', 'react-perf'],
   rules: {
-    // 'react/react-compiler': 'off',
     // 'react/require-render-return': 'error',
   },
 });
@@ -67,6 +78,7 @@ export const reactPerfConfig = defineConfig({
   rules: {
     // 'react/jsx-no-constructed-context-values': 'off',
     // 'react/no-array-index-key': 'off',
+    // 'react/no-deriving-state-in-effects': 'off',
     // 'react/no-object-type-as-default-prop': 'off',
     'react-perf/jsx-no-jsx-as-prop': 'off',
     'react-perf/jsx-no-new-array-as-prop': 'off',
@@ -85,6 +97,7 @@ export const reactRestrictionConfig = defineConfig({
     // 'react/forbid-component-props': 'error',
     // 'react/forbid-dom-props': 'error',
     // 'react/forbid-elements': 'error',
+    'react/invariant': 'warn',
     'react/jsx-filename-extension': [
       'error',
       {
@@ -104,6 +117,10 @@ export const reactRestrictionConfig = defineConfig({
       },
     ],
     'react/prefer-function-component': 'error',
+    'react/rule-suppression': 'error',
+    'react/syntax': 'error',
+    'react/todo': 'error',
+    'react/unsupported-syntax': 'error',
   },
 });
 
@@ -142,9 +159,13 @@ export const reactStyleConfig = defineConfig({
 export const reactSuspiciousConfig = defineConfig({
   plugins: ['react', 'react-perf'],
   rules: {
+    // 'react/capitalized-calls': 'off',
+    // 'react/exhaustive-effect-dependencies': 'off',
+    // 'react/hooks': 'off',
     // 'react/iframe-missing-sandbox': 'off',
     'react/jsx-no-comment-textnodes': 'off',
     // 'react/jsx-no-script-url': 'off',
+    // 'react/memo-dependencies': 'off',
     // 'react/no-namespace': 'off',
     // 'react/no-unstable-nested-components': 'off',
     'react/react-in-jsx-scope': 'off',

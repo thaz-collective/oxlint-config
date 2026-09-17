@@ -12,8 +12,9 @@ import { reactConfig } from './native/react-config';
 import { typeScriptConfig } from './native/typescript-config';
 import { unicornConfig } from './native/unicorn-config';
 import { configFileConfig } from './overrides/config-file-config';
-import { libraryCodeConfig } from './overrides/library-code-config';
-import { routesFileConfig } from './overrides/routes-file-config';
+import { libraryCodeConfig, monoRepoLibraryCodeConfig } from './overrides/library-code-config';
+import { routerPathParamFileConfig } from './overrides/router-path-param-file-config';
+import { storyBookConfig } from './overrides/storybook-config';
 import { testFileConfig } from './overrides/test-file-config';
 
 export const nativeConfig = defineConfig({
@@ -46,7 +47,9 @@ export const nativeConfig = defineConfig({
   overrides: [
     ...configFileConfig.overrides,
     ...libraryCodeConfig.overrides,
+    ...monoRepoLibraryCodeConfig.overrides,
+    ...routerPathParamFileConfig.overrides,
     ...testFileConfig.overrides,
-    ...routesFileConfig.overrides,
+    ...storyBookConfig.overrides,
   ],
 });

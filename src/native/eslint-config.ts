@@ -215,6 +215,7 @@ export const eslintStyleConfig = defineConfig({
     'eslint/no-ternary': 'error',
     'eslint/no-useless-computed-key': 'error',
     // 'eslint/object-shorthand': ['off', 'always'],
+    // 'eslint/one-var': 'error',
     'eslint/operator-assignment': 'error',
     'eslint/prefer-arrow-callback': 'error',
     'eslint/prefer-const': 'error',

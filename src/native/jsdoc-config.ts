@@ -69,6 +69,7 @@ export const jsdocRestrictionConfig = defineConfig({
 export const jsdocStyleConfig = defineConfig({
   plugins: ['jsdoc'],
   rules: {
+    'jsdoc/no-blank-blocks': 'error',
     'jsdoc/require-throws-description': 'error',
     'jsdoc/require-yields-description': 'error',
   },
