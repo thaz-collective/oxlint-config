@@ -1,282 +1,447 @@
-import { defineConfig } from 'oxlint';
+import type { DummyRuleMap } from 'oxlint';
 
 /**
- * Correctness Rules for ESLint - Error By Default
+ * List of Correctness Rules for ESLint
  */
-export const eslintCorrectnessConfig = defineConfig({
-  plugins: ['eslint'],
-  rules: {
-    // 'eslint/constructor-super': 'off',
-    // 'eslint/for-direction': 'off',
-    // 'eslint/getter-return': 'off',
-    // 'eslint/no-async-promise-executor': 'off',
-    // 'eslint/no-caller': 'off',
-    // 'eslint/no-class-assign': 'off',
-    // 'eslint/no-compare-neg-zero': 'off',
-    // 'eslint/no-cond-assign': 'off',
-    // 'eslint/no-const-assign': 'off',
-    // 'eslint/no-constant-binary-expression': 'off',
-    // 'eslint/no-constant-condition': 'off',
-    // 'eslint/no-control-regex': 'off',
-    // 'eslint/no-debugger': 'off',
-    // 'eslint/no-delete-var': 'off',
-    // 'eslint/no-dupe-class-members': 'off',
-    // 'eslint/no-dupe-else-if': 'off',
-    // 'eslint/no-dupe-keys': 'off',
-    // 'eslint/no-duplicate-case': 'off',
-    // 'eslint/no-empty-character-class': 'off',
-    // 'eslint/no-empty-pattern': 'off',
-    // 'eslint/no-empty-static-block': 'off',
-    // 'eslint/no-eval': 'off',
-    // 'eslint/no-ex-assign': 'off',
-    // 'eslint/no-extra-boolean-cast': 'off',
-    // 'eslint/no-func-assign': 'off',
-    // 'eslint/no-global-assign': 'off',
-    // 'eslint/no-import-assign': 'off',
-    // 'eslint/no-invalid-regexp': 'off',
-    // 'eslint/no-irregular-whitespace': 'off',
-    // 'eslint/no-iterator': 'off',
-    // 'eslint/no-loss-of-precision': 'off',
-    // 'eslint/no-misleading-character-class': 'off',
-    // 'eslint/no-new-native-nonconstructor': 'off',
-    // 'eslint/no-nonoctal-decimal-escape': 'off',
-    // 'eslint/no-obj-calls': 'off',
-    // 'eslint/no-self-assign': 'off',
-    // 'eslint/no-setter-return': 'off',
-    // 'eslint/no-shadow-restricted-names': 'off',
-    // 'eslint/no-sparse-arrays': 'off',
-    // 'eslint/no-this-before-super': 'off',
-    // 'eslint/no-unreachable': 'off',
-    // 'eslint/no-unsafe-finally': 'off',
-    // 'eslint/no-unsafe-negation': 'off',
-    // 'eslint/no-unsafe-optional-chaining': 'off',
-    // 'eslint/no-unused-expressions': 'off',
-    // 'eslint/no-unused-labels': 'off',
-    // 'eslint/no-unused-private-class-members': 'off',
-    // 'eslint/no-unused-vars': 'off',
-    // 'eslint/no-useless-backreference': 'off',
-    // 'eslint/no-useless-catch': 'off',
-    // 'eslint/no-useless-escape': 'off',
-    // 'eslint/no-useless-rename': 'off',
-    // 'eslint/no-with': 'off',
-    // 'eslint/require-yield': 'off',
-    // 'eslint/use-isnan': 'off',
-    // 'eslint/valid-typeof': 'off',
-  },
-});
+export const eslintCorrectnessRules = [
+  'constructor-super',
+  'for-direction',
+  'getter-return',
+  'no-async-promise-executor',
+  'no-caller',
+  'no-class-assign',
+  'no-compare-neg-zero',
+  'no-cond-assign',
+  'no-const-assign',
+  'no-constant-binary-expression',
+  'no-constant-condition',
+  'no-control-regex',
+  'no-debugger',
+  'no-delete-var',
+  'no-dupe-class-members',
+  'no-dupe-else-if',
+  'no-dupe-keys',
+  'no-duplicate-case',
+  'no-empty-character-class',
+  'no-empty-pattern',
+  'no-empty-static-block',
+  'no-eval',
+  'no-ex-assign',
+  'no-extra-boolean-cast',
+  'no-func-assign',
+  'no-global-assign',
+  'no-import-assign',
+  'no-invalid-regexp',
+  'no-irregular-whitespace',
+  'no-iterator',
+  'no-loss-of-precision',
+  'no-misleading-character-class',
+  'no-new-native-nonconstructor',
+  'no-nonoctal-decimal-escape',
+  'no-obj-calls',
+  'no-self-assign',
+  'no-setter-return',
+  'no-shadow-restricted-names',
+  'no-sparse-arrays',
+  'no-this-before-super',
+  'no-unassigned-vars',
+  'no-unreachable',
+  'no-unsafe-finally',
+  'no-unsafe-negation',
+  'no-unsafe-optional-chaining',
+  'no-unused-expressions',
+  'no-unused-labels',
+  'no-unused-private-class-members',
+  'no-unused-vars',
+  'no-useless-backreference',
+  'no-useless-catch',
+  'no-useless-escape',
+  'no-useless-rename',
+  'no-with',
+  'require-yield',
+  'use-isnan',
+  'valid-typeof',
+] as const;
 
 /**
- * Nursery Rules for ESLint - Off By Default
+ * Correctness Rule Map for ESLint - Error By Default with customizations for projects
  */
-export const eslintNurseryConfig = defineConfig({
-  plugins: ['eslint'],
-  rules: {
-    // 'eslint/no-restricted-exports': 'off',
-    // 'eslint/no-undef': 'off',
-    // 'eslint/no-unreachable-loop': 'off',
-    // 'eslint/no-useless-assignment': 'off',
-  },
-});
+export const eslintCorrectnessDummyRuleMap = eslintCorrectnessRules.reduce<DummyRuleMap>((accumulator, current) => {
+  accumulator[`eslint/${current}`] = ['error'];
+
+  return accumulator;
+}, {});
 
 /**
- * Pedantic Rules for ESLint - Off By Default
+ * List of Nursery Rules for ESLint
  */
-export const eslintPedanticConfig = defineConfig({
-  plugins: ['eslint'],
-  rules: {
-    'eslint/accessor-pairs': 'error',
-    'eslint/array-callback-return': 'error',
-    'eslint/eqeqeq': 'error',
-    // 'eslint/max-classes-per-file': 'off',
-    // 'eslint/max-depth': 'off',
-    // 'eslint/max-lines': 'off',
-    // 'eslint/max-lines-per-function': 'off',
-    // 'eslint/max-nested-callbacks': 'off',
-    'eslint/no-array-constructor': 'error',
-    'eslint/no-case-declarations': 'error',
-    'eslint/no-constructor-return': 'error',
-    'eslint/no-else-return': 'error',
-    'eslint/no-fallthrough': 'error',
-    'eslint/no-inline-comments': 'error',
-    'eslint/no-inner-declarations': 'error',
-    'eslint/no-lonely-if': 'error',
-    'eslint/no-loop-func': 'error',
-    'eslint/no-negated-condition': 'error',
-    'eslint/no-new-wrappers': 'error',
-    'eslint/no-object-constructor': 'error',
-    'eslint/no-promise-executor-return': 'error',
-    'eslint/no-prototype-builtins': 'error',
-    'eslint/no-redeclare': 'error',
-    'eslint/no-self-compare': 'error',
-    // typescript/only-throw-error
-    // 'eslint/no-throw-literal': 'off',
-    'eslint/no-useless-return': 'error',
-    // 'eslint/no-warning-comments': 'off',
-    'eslint/radix': 'error',
-    // typescript/require-await
-    // 'eslint/require-await': 'off',
-    // 'eslint/require-unicode-regexp': 'off',
-    // 'eslint/sort-vars': 'off',
-    'eslint/symbol-description': 'error',
-  },
-});
+export const eslintNurseryRules = [
+  'no-restricted-exports',
+  'no-undef',
+  'no-unreachable-loop',
+  'no-useless-assignment',
+] as const;
 
 /**
- * Perf Rules for ESLint - Error By Default
+ * Nursery Rule Map for ESLint - Off By Default with customizations for projects
  */
-export const eslintPerfConfig = defineConfig({
-  plugins: ['eslint'],
-  rules: {
-    // 'eslint/no-await-in-loop': 'off',
-    // 'eslint/no-useless-call': 'off',
-  },
-});
+export const eslintNurseryDummyRuleMap = eslintNurseryRules.reduce<DummyRuleMap>((accumulator, current) => {
+  accumulator[`eslint/${current}`] = ['off'];
+
+  return accumulator;
+}, {});
 
 /**
- * Restriction Rules for ESLint - Off By Default
+ * List of Pedantic Rules for ESLint
  */
-export const eslintRestrictionConfig = defineConfig({
-  plugins: ['eslint'],
-  rules: {
-    // 'eslint/class-methods-use-this': 'error',
-    // 'eslint/complexity': 'error',
-    // 'eslint/default-case': 'error',
-    // 'eslint/no-alert': 'error',
-    // 'eslint/no-bitwise': 'error',
-    // 'eslint/no-console': 'error',
-    // 'eslint/no-div-regex': 'error',
-    // 'eslint/no-empty': 'error',
-    // 'eslint/no-empty-function': 'error',
-    // 'eslint/no-eq-null': 'error',
-    // 'eslint/no-implicit-globals': 'error',
-    // 'eslint/no-param-reassign': 'error',
-    // 'eslint/no-plusplus': 'error',
-    // 'eslint/no-proto': 'error',
-    // 'eslint/no-regex-spaces': 'error',
-    // 'eslint/no-restricted-globals': 'error',
-    // 'eslint/no-restricted-imports': 'error',
-    // 'eslint/no-restricted-properties': 'error',
-    // 'eslint/no-sequences': 'error',
-    // 'eslint/no-undefined': 'error',
-    // 'eslint/no-use-before-define': 'error',
-    // 'eslint/no-var': 'error',
-    // 'eslint/no-void': 'error',
-    // 'eslint/unicode-bom': 'error',
-  },
-});
+export const eslintPedanticRules = [
+  'accessor-pairs',
+  'array-callback-return',
+  'eqeqeq',
+  'max-classes-per-file',
+  'max-depth',
+  'max-lines',
+  'max-lines-per-function',
+  'max-nested-callbacks',
+  'no-array-constructor',
+  'no-case-declarations',
+  'no-constructor-return',
+  'no-else-return',
+  'no-fallthrough',
+  'no-inline-comments',
+  'no-inner-declarations',
+  'no-lonely-if',
+  'no-loop-func',
+  'no-negated-condition',
+  'no-new-wrappers',
+  'no-object-constructor',
+  'no-promise-executor-return',
+  'no-prototype-builtins',
+  'no-redeclare',
+  'no-self-compare',
+  'no-throw-literal',
+  'no-useless-return',
+  'no-warning-comments',
+  'prefer-promise-reject-errors',
+  'radix',
+  'require-await',
+  'require-unicode-regexp',
+  'sort-vars',
+  'symbol-description',
+] as const;
 
 /**
- * Style Rules for ESLint - Off By Default
+ * Pedantic Rule Map for ESLint - Off By Default with customizations for projects
  */
-export const eslintStyleConfig = defineConfig({
-  plugins: ['eslint'],
-  rules: {
-    // 'eslint/arrow-body-style': ['error', 'always'],
-    // 'eslint/capitalized-comments': 'off',
-    'eslint/curly': 'error',
-    'eslint/default-case-last': 'error',
-    'eslint/default-param-last': 'error',
-    // 'eslint/func-name-matching': 'off',
-    'eslint/func-names': 'error',
-    // 'eslint/func-style': [
-    //   'error',
-    //   'declaration',
-    //   {
+export const eslintPedanticDummyRuleMap = eslintPedanticRules.reduce<DummyRuleMap>((accumulator, current) => {
+  accumulator[`eslint/${current}`] = ['off'];
+
+  if (current === 'accessor-pairs') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'array-callback-return') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'eqeqeq') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'no-array-constructor') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'no-case-declarations') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'no-constructor-return') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'no-else-return') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'no-fallthrough') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'no-inline-comments') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'no-inner-declarations') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'no-lonely-if') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'no-loop-func') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'no-negated-condition') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'no-new-wrappers') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'no-object-constructor') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'no-promise-executor-return') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'no-prototype-builtins') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'no-redeclare') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'no-self-compare') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'no-useless-return') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'prefer-promise-reject-errors') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'radix') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'symbol-description') {
+    accumulator[`eslint/${current}`] = ['error'];
+  }
+
+  return accumulator;
+}, {});
+
+/**
+ * List of Perf Rules for ESLint
+ */
+export const eslintPerfRules = ['no-await-in-loop', 'no-useless-call'] as const;
+
+/**
+ * Perf Rule Map for ESLint - Error By Default with customizations for projects
+ */
+export const eslintPerfDummyRuleMap = eslintPerfRules.reduce<DummyRuleMap>((accumulator, current) => {
+  accumulator[`eslint/${current}`] = ['error'];
+
+  return accumulator;
+}, {});
+
+/**
+ * List of Restriction Rules for ESLint
+ */
+export const eslintRestrictionRules = [
+  'class-methods-use-this',
+  'complexity',
+  'default-case',
+  'no-alert',
+  'no-bitwise',
+  'no-console',
+  'no-div-regex',
+  'no-empty',
+  'no-empty-function',
+  'no-eq-null',
+  'no-implicit-globals',
+  'no-param-reassign',
+  'no-plusplus',
+  'no-proto',
+  'no-regex-spaces',
+  'no-restricted-globals',
+  'no-restricted-imports',
+  'no-restricted-properties',
+  'no-sequences',
+  'no-undefined',
+  'no-use-before-define',
+  'no-var',
+  'no-void',
+  'unicode-bom',
+] as const;
+
+/**
+ * Restriction Rule Map for ESLint - Off By Default with customizations for projects
+ */
+export const eslintRestrictionDummyRuleMap = eslintRestrictionRules.reduce<DummyRuleMap>((accumulator, current) => {
+  accumulator[`eslint/${current}`] = ['off'];
+
+  return accumulator;
+}, {});
+
+/**
+ * List of Style Rules for ESLint
+ */
+export const eslintStyleRules = [
+  'arrow-body-style',
+  'capitalized-comments',
+  'curly',
+  'default-case-last',
+  'default-param-last',
+  'func-name-matching',
+  'func-names',
+  'func-style',
+  'grouped-accessor-pairs',
+  'guard-for-in',
+  'id-denylist',
+  'id-length',
+  'id-match',
+  'init-declarations',
+  'logical-assignment-operators',
+  'max-params',
+  'max-statements',
+  'new-cap',
+  'no-continue',
+  'no-duplicate-imports',
+  'no-extra-label',
+  'no-implicit-coercion',
+  'no-label-var',
+  'no-labels',
+  'no-lone-blocks',
+  'no-magic-numbers',
+  'no-multi-assign',
+  'no-multi-str',
+  'no-nested-ternary',
+  'no-new-func',
+  'no-return-assign',
+  'no-script-url',
+  'no-template-curly-in-string',
+  'no-ternary',
+  'no-useless-computed-key',
+  'object-shorthand',
+  'one-var',
+  'operator-assignment',
+  'prefer-arrow-callback',
+  'prefer-const',
+  'prefer-destructuring',
+  'prefer-exponentiation-operator',
+  'prefer-named-capture-group',
+  'prefer-numeric-literals',
+  'prefer-object-has-own',
+  'prefer-object-spread',
+  'prefer-regex-literals',
+  'prefer-rest-params',
+  'prefer-spread',
+  'prefer-template',
+  'sort-imports',
+  'sort-keys',
+  'vars-on-top',
+  'yoda',
+] as const;
+
+/**
+ * Style Rule Map for ESLint - Off By Default with customizations for projects
+ */
+export const eslintStyleDummyRuleMap = eslintStyleRules.reduce<DummyRuleMap>((accumulator, current) => {
+  accumulator[`eslint/${current}`] = ['off'];
+
+  // if (current === 'arrow-body-style') {
+  //   accumulator[`eslint/${current}`] = ['error', 'always'];
+  // }
+
+  if (current === 'curly') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'default-case-last') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'default-param-last') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'func-names') {
+    accumulator[`eslint/${current}`] = ['error'];
+    // } else if (current === 'func-style') {
+    //   accumulator[`eslint/${current}`] = ['error', 'declaration', {
     //     allowArrowFunctions: true,
     //     overrides: {
     //       namedExports: 'expression',
     //     },
-    //   },
-    // ],
-    'eslint/grouped-accessor-pairs': 'error',
-    'eslint/guard-for-in': 'error',
-    // 'eslint/id-length': 'off',
-    // 'eslint/id-match': 'off',
-    // 'eslint/init-declarations': ['error', 'always'],
-    // 'eslint/logical-assignment-operators': 'off',
-    // 'eslint/max-params': 'error',
-    // 'eslint/max-statements': 'off',
-    'eslint/new-cap': 'error',
-    // 'eslint/no-continue': 'off',
-    // 'eslint/no-duplicate-imports': 'off',
-    'eslint/no-extra-label': 'error',
-    'eslint/no-implicit-coercion': 'error',
-    'eslint/no-label-var': 'error',
-    // 'eslint/no-labels': 'off',
-    'eslint/no-lone-blocks': 'error',
-    // 'eslint/no-magic-numbers': 'off',
-    'eslint/no-multi-assign': 'error',
-    // 'eslint/no-multi-str': 'off',
-    'eslint/no-nested-ternary': 'error',
-    'eslint/no-new-func': 'error',
-    'eslint/no-return-assign': 'error',
-    'eslint/no-script-url': 'error',
-    'eslint/no-template-curly-in-string': 'error',
-    'eslint/no-ternary': 'error',
-    'eslint/no-useless-computed-key': 'error',
-    // 'eslint/object-shorthand': ['off', 'always'],
-    // 'eslint/one-var': 'error',
-    'eslint/operator-assignment': 'error',
-    'eslint/prefer-arrow-callback': 'error',
-    'eslint/prefer-const': 'error',
-    'eslint/prefer-destructuring': 'error',
-    'eslint/prefer-exponentiation-operator': 'error',
-    'eslint/prefer-named-capture-group': 'error',
-    'eslint/prefer-numeric-literals': 'error',
-    'eslint/prefer-object-has-own': 'error',
-    'eslint/prefer-object-spread': 'error',
-    'eslint/prefer-promise-reject-errors': 'error',
-    'eslint/prefer-regex-literals': 'error',
-    'eslint/prefer-rest-params': 'error',
-    'eslint/prefer-spread': 'error',
-    'eslint/prefer-template': 'error',
-    // 'eslint/sort-imports': 'error',
-    // 'eslint/sort-keys': 'off',
-    // 'eslint/vars-on-top': 'error',
-    'eslint/yoda': [
+    //   }];
+  } else if (current === 'grouped-accessor-pairs') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'guard-for-in') {
+    accumulator[`eslint/${current}`] = ['error'];
+    // } else if (current === 'init-declarations') {
+    //   accumulator[`eslint/${current}`] = ['error', 'always'];
+    // } else if (current === 'max-params') {
+    //   accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'new-cap') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'no-extra-label') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'no-implicit-coercion') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'no-label-var') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'no-lone-blocks') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'no-multi-assign') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'no-nested-ternary') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'no-new-func') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'no-return-assign') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'no-script-url') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'no-template-curly-in-string') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'no-ternary') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'no-useless-computed-key') {
+    accumulator[`eslint/${current}`] = ['error'];
+    // } else if (current === 'object-shorthand') {
+    //   accumulator[`eslint/${current}`] = ['error', 'always'];
+    // } else if (current === 'one-var') {
+    //   accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'operator-assignment') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'prefer-arrow-callback') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'prefer-const') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'prefer-destructuring') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'prefer-exponentiation-operator') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'prefer-named-capture-group') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'prefer-numeric-literals') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'prefer-object-has-own') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'prefer-object-spread') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'prefer-regex-literals') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'prefer-rest-params') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'prefer-spread') {
+    accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'prefer-template') {
+    accumulator[`eslint/${current}`] = ['error'];
+    // } else if (current === 'sort-imports') {
+    //   accumulator[`eslint/${current}`] = ['error'];
+  } else if (current === 'yoda') {
+    accumulator[`eslint/${current}`] = [
       'error',
       'never',
       {
         exceptRange: true,
         onlyEquality: true,
       },
-    ],
-  },
-});
+    ];
+  }
+
+  return accumulator;
+}, {});
 
 /**
- * Suspicious Rules for ESLint - Error By Default
+ * List of Suspicious Rules for ESLint
  */
-export const eslintSuspiciousConfig = defineConfig({
-  plugins: ['eslint'],
-  rules: {
-    // 'eslint/block-scoped-var': 'off',
-    // 'eslint/no-extend-native': 'off',
-    // 'eslint/no-extra-bind': 'off',
-    // 'eslint/no-implied-eval': 'off',
-    // 'eslint/no-new': 'off',
-    // 'eslint/no-shadow': 'off',
-    // 'eslint/no-underscore-dangle': 'off',
-    // 'eslint/no-unexpected-multiline': 'off',
-    // 'eslint/no-unmodified-loop-condition': 'off',
-    // 'eslint/no-unneeded-ternary': 'off',
-    // 'eslint/no-useless-concat': 'off',
-    // 'eslint/no-useless-constructor': 'off',
-    // 'eslint/preserve-caught-error': 'off',
-  },
-});
+export const eslintSuspiciousRules = [
+  'block-scoped-var',
+  'no-extend-native',
+  'no-extra-bind',
+  'no-implied-eval',
+  'no-new',
+  'no-shadow',
+  'no-underscore-dangle',
+  'no-unexpected-multiline',
+  'no-unmodified-loop-condition',
+  'no-unneeded-ternary',
+  'no-useless-concat',
+  'no-useless-constructor',
+  'preserve-caught-error',
+] as const;
 
 /**
- * Rules for ESLint
+ * Suspicious Rule Map for ESLint - Error By Default with customizations for projects
  */
-export const eslintConfig = defineConfig({
-  plugins: ['eslint'],
-  rules: {
-    ...eslintCorrectnessConfig.rules,
-    ...eslintPedanticConfig.rules,
-    ...eslintPerfConfig.rules,
-    ...eslintRestrictionConfig.rules,
-    ...eslintStyleConfig.rules,
-    ...eslintSuspiciousConfig.rules,
-  },
-});
+export const eslintSuspiciousDummyRuleMap = eslintSuspiciousRules.reduce<DummyRuleMap>((accumulator, current) => {
+  accumulator[`eslint/${current}`] = ['error'];
+
+  return accumulator;
+}, {});
+
+/**
+ * Rule Map for ESLint
+ */
+export const eslintRuleMap: DummyRuleMap = {
+  ...eslintCorrectnessDummyRuleMap,
+  ...eslintNurseryDummyRuleMap,
+  ...eslintPedanticDummyRuleMap,
+  ...eslintPerfDummyRuleMap,
+  ...eslintRestrictionDummyRuleMap,
+  ...eslintStyleDummyRuleMap,
+  ...eslintSuspiciousDummyRuleMap,
+};
