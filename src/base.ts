@@ -19,7 +19,15 @@ export const base: OxlintConfig = {
   categories: categoryConfig,
   env: envConfig,
   options: optionsConfig,
-  ignorePatterns: ['**/route-tree.gen.ts', '**/.content-collections/**'],
+  ignorePatterns: [
+    '.agent/**',
+    '.agents/**',
+    '.claude/**',
+    '.opencode/**',
+    '.pi/**',
+    '**/.content-collections/**',
+    '**/route-tree.gen.ts',
+  ],
   plugins: [
     'eslint',
     'import',
