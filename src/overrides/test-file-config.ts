@@ -19,7 +19,7 @@ export const testFileDummyRuleMap: DummyRuleMap = {
 
   'unicorn/consistent-function-scoping': ['off'],
   'unicorn/no-useless-undefined': ['off'],
-};
+} as const;
 
 export const testFileOverride: OxlintOverride = {
   plugins: ['vitest'],

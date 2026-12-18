@@ -15,7 +15,7 @@ import { configFileOverride } from './overrides/config-file-config';
 import { testFileOverride } from './overrides/test-file-config';
 import { envConfig, categoryConfig, optionsConfig } from './util/base-options';
 
-export const base: OxlintConfig = {
+export const base = {
   categories: categoryConfig,
   env: envConfig,
   options: optionsConfig,
@@ -67,4 +67,4 @@ export const base: OxlintConfig = {
     ...unicornDummyRuleMap,
   },
   overrides: [configFileOverride, testFileOverride],
-};
+} as const satisfies OxlintConfig;
