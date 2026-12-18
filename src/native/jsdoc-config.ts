@@ -34,7 +34,7 @@ export const jsdocNurseryDummyRuleMap: DummyRuleMap = {} as const;
 export const jsdocPedanticDummyRuleMap: DummyRuleMap = {
   // jsdoc/require-param-description, jsdoc/require-param-name, jsdoc/require-param-type
   'jsdoc/require-param': ['off'],
-  // jsdoc/require-param, jsdoc/require-param-name, jsdoc/require-param-type
+  // jsdoc/require-hyphen-before-param-description, jsdoc/require-param, jsdoc/require-param-name, jsdoc/require-param-type
   'jsdoc/require-param-description': ['error'],
   // jsdoc/require-param, jsdoc/require-param-description, jsdoc/require-param-type
   'jsdoc/require-param-name': ['off'],
@@ -72,8 +72,15 @@ export const jsdocRestrictionDummyRuleMap: DummyRuleMap = {
  * All Style Rule Map for JSDoc configured - Off By Default with customizations
  */
 export const jsdocStyleDummyRuleMap: DummyRuleMap = {
+  // jsdoc/require-asterisk-prefix
+  'jsdoc/no-bad-blocks': ['error'],
   // jsdoc/empty-tags
   'jsdoc/no-blank-blocks': ['error'],
+  // jsdoc/no-bad-blocks
+  'jsdoc/require-asterisk-prefix': ['error'],
+  // jsdoc/require-param-description
+  'jsdoc/require-hyphen-before-param-description': ['error'],
+  'jsdoc/require-template-description': ['error'],
   // jsdoc/require-throws-type
   'jsdoc/require-throws-description': ['error'],
   // jsdoc/require-yields, jsdoc/require-yields-type

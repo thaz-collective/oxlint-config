@@ -259,7 +259,9 @@ export const typeScriptSuspiciousDummyRuleMap: DummyRuleMap = {
   'typescript/no-unnecessary-type-conversion': ['error'],
   // typescript/no-unnecessary-type-arguments, typescript/no-unnecessary-type-constraint
   'typescript/no-unnecessary-type-parameters': ['error'],
-  // typescript/no-unsafe-enum-comparison
+  // typescript/no-unsafe-enum-assignment
+  'typescript/no-unsafe-class-instance-assignment': ['error'],
+  // typescript/no-unsafe-class-instance-assignment, typescript/no-unsafe-enum-comparison
   'typescript/no-unsafe-enum-assignment': ['error'],
   // typescript/no-unsafe-enum-assignment
   'typescript/no-unsafe-enum-comparison': ['error'],

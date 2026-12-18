@@ -108,9 +108,21 @@ export const vitestStyleDummyRuleMap: DummyRuleMap = {
   'vitest/no-test-return-statement': ['error'],
   // vitest/prefer-expect-resolves, vitest/require-awaited-expect-poll, vitest/valid-expect, vitest/valid-expect-in-promise
   'vitest/no-unneeded-async-expect-function': ['error'],
-  // vitest/padding-around-test-blocks
+  // vitest/padding-around-after-each-blocks, vitest/padding-around-all, vitest/padding-around-before-all-blocks, vitest/padding-around-before-each-blocks, vitest/padding-around-describe-blocks, vitest/padding-around-expect-groups, vitest/padding-around-test-blocks
   'vitest/padding-around-after-all-blocks': ['off'],
-  // vitest/padding-around-after-all-blocks
+  // vitest/padding-around-after-all-blocks, vitest/padding-around-all, vitest/padding-around-before-all-blocks, vitest/padding-around-before-each-blocks, vitest/padding-around-describe-blocks, vitest/padding-around-expect-groups, vitest/padding-around-test-blocks
+  'vitest/padding-around-after-each-blocks': ['off'],
+  // vitest/padding-around-after-all-blocks, vitest/padding-around-after-each-blocks, vitest/padding-around-before-all-blocks, vitest/padding-around-before-each-blocks, vitest/padding-around-describe-blocks, vitest/padding-around-expect-groups, vitest/padding-around-test-blocks
+  'vitest/padding-around-all': ['error'],
+  // vitest/padding-around-after-all-blocks, vitest/padding-around-after-each-blocks, vitest/padding-around-all, vitest/padding-around-before-each-blocks, vitest/padding-around-describe-blocks, vitest/padding-around-expect-groups, vitest/padding-around-test-blocks
+  'vitest/padding-around-before-all-blocks': ['off'],
+  // vitest/padding-around-after-all-blocks, vitest/padding-around-after-each-blocks, vitest/padding-around-all, vitest/padding-around-before-all-blocks, vitest/padding-around-describe-blocks, vitest/padding-around-expect-groups, vitest/padding-around-test-blocks
+  'vitest/padding-around-before-each-blocks': ['off'],
+  // vitest/padding-around-after-all-blocks, vitest/padding-around-after-each-blocks, vitest/padding-around-all, vitest/padding-around-before-all-blocks, vitest/padding-around-before-each-blocks, vitest/padding-around-expect-groups, vitest/padding-around-test-blocks
+  'vitest/padding-around-describe-blocks': ['off'],
+  // vitest/padding-around-after-all-blocks, vitest/padding-around-after-each-blocks, vitest/padding-around-all, vitest/padding-around-before-all-blocks, vitest/padding-around-before-each-blocks, vitest/padding-around-describe-blocks, vitest/padding-around-test-blocks
+  'vitest/padding-around-expect-groups': ['off'],
+  // vitest/padding-around-after-all-blocks, vitest/padding-around-after-each-blocks, vitest/padding-around-all, vitest/padding-around-before-all-blocks, vitest/padding-around-before-each-blocks, vitest/padding-around-describe-blocks, vitest/padding-around-expect-groups
   'vitest/padding-around-test-blocks': ['off'],
   // vitest/prefer-called-once, vitest/prefer-called-times, vitest/prefer-called-with, vitest/prefer-to-have-been-called-times
   'vitest/prefer-called-exactly-once-with': ['off'],
