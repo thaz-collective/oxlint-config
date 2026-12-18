@@ -37,12 +37,17 @@ export default defineConfig({
     },
     entry: {
       index: './src/index.ts',
+      'thaz-collective': './src/custom-plugins/thaz-collective/index.ts',
     },
     exports: {
       customExports: {
         '.': {
           types: './dist/index.d.mts',
           import: './dist/index.mjs',
+        },
+        './thaz-collective': {
+          types: './dist/thaz-collective.d.mts',
+          import: './dist/thaz-collective.mjs',
         },
       },
     },
