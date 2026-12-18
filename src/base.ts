@@ -12,9 +12,6 @@ import { reactPerfDummyRuleMap2 } from './native/react-perf-config';
 import { typeScriptDummyRuleMap } from './native/typescript-config';
 import { unicornDummyRuleMap } from './native/unicorn-config';
 import { configFileOverride } from './overrides/config-file-config';
-import { monoRepoLibraryCodeOverride } from './overrides/library-code-config';
-import { routerPathParamFileOverride } from './overrides/router-path-param-file-config';
-import { storyBookOverride } from './overrides/storybook-config';
 import { testFileOverride } from './overrides/test-file-config';
 import { envConfig, categoryConfig, optionsConfig } from './util/base-options';
 
@@ -49,11 +46,5 @@ export const base: OxlintConfig = {
     ...typeScriptDummyRuleMap,
     ...unicornDummyRuleMap,
   },
-  overrides: [
-    configFileOverride,
-    monoRepoLibraryCodeOverride,
-    routerPathParamFileOverride,
-    storyBookOverride,
-    testFileOverride,
-  ],
+  overrides: [configFileOverride, testFileOverride],
 };
