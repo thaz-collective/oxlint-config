@@ -38,7 +38,13 @@
     "tag": "latest"
   },
   "scripts": {
-    "prepack": "vp run build",
+    "build": "vp pack",
+    "check": "vp check",
+    "check:fix": "vp check --fix",
+    "format": "vp fmt",
+    "format:check": "vp fmt --check",
+    "prepare": "vp config",
+    "prepack": "vpr build",
     "taze": "vpx taze@latest -Ilwr --maturity-period 3",
     "taze:major": "vpx taze@latest major -Ilwr --maturity-period 3",
     "taze:minor": "vpx taze@latest minor -Ilwr --maturity-period 3",
@@ -54,24 +60,22 @@
     "oxlint": "catalog:",
     "oxlint-tsgolint": "catalog:",
     "typescript": "catalog:",
-    "vite": "catalog:",
-    "vite-plugin-externalize-deps": "catalog:",
     "vite-plus": "catalog:"
   },
   "peerDependencies": {
-    "oxlint": "^1.94.0",
-    "oxlint-tsgolint": "^7.0.2007"
+    "oxlint": "^1.98.0",
+    "oxlint-tsgolint": "^7.1.2000"
   },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.21.0",
+      "version": "12.29.0",
       "onFail": "download"
     },
     "runtime": [
       {
         "name": "node",
-        "version": "26.13.1",
+        "version": "26.15.0",
         "onFail": "warn"
       }
     ]
