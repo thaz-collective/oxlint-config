@@ -1,28 +1,30 @@
-import { defineConfig } from 'oxlint';
+import type { DummyRuleMap, OxlintOverride } from 'oxlint';
 
-import { vitestConfig } from '#src/native/vitest-config';
+import { vitestRuleMap } from '#src/native/vitest-config';
 
-export const testFileConfigRules = defineConfig({
-  rules: {
-    ...vitestConfig.rules,
-    'eslint/no-empty-pattern': 'off',
-    'import/no-default-export': 'off',
-    'promise/avoid-new': 'off',
-    'typescript/no-unsafe-argument': 'off',
-    'typescript/no-unsafe-assignment': 'off',
-    'unicorn/consistent-function-scoping': 'off',
-    'unicorn/no-useless-undefined': 'off',
-  },
-});
+/**
+ * Rule Map for test files
+ */
+export const testFileDummyRuleMap: DummyRuleMap = {
+  ...vitestRuleMap,
 
-export const testFileConfig = defineConfig({
-  overrides: [
-    {
-      plugins: vitestConfig.plugins,
+  'eslint/no-empty-pattern': 'off',
 
-      files: ['**/test/**/*.test.{ts,tsx}', '**/test/**/*.test-d.ts'],
+  'import/no-default-export': 'off',
 
-      rules: testFileConfigRules.rules,
-    },
-  ],
-});
+  'promise/avoid-new': 'off',
+
+  'typescript/no-unsafe-argument': 'off',
+  'typescript/no-unsafe-assignment': 'off',
+
+  'unicorn/consistent-function-scoping': 'off',
+  'unicorn/no-useless-undefined': 'off',
+};
+
+export const testFileOverride: OxlintOverride = {
+  plugins: ['vitest'],
+
+  files: ['**/test/**/*.test.{ts,tsx}', '**/test/**/*.test-d.ts'],
+
+  rules: testFileDummyRuleMap,
+} as const;

@@ -1,13 +1,10 @@
-import { defineConfig } from 'oxlint';
+import type { ExternalPluginEntry, DummyRuleMap } from 'oxlint';
 
-export const jsPluginTanStackRouterConfig = defineConfig({
-  jsPlugins: [
-    {
-      name: 'js-plugin-tanstack-router',
-      specifier: '@tanstack/eslint-plugin-router',
-    },
-  ],
-  rules: {
-    'js-plugin-tanstack-router/create-route-property-order': 'error',
-  },
-});
+export const jsPluginTanStackRouterPluginEntry: ExternalPluginEntry = {
+  name: 'js-plugin-tanstack-router',
+  specifier: '@tanstack/eslint-plugin-router',
+};
+
+export const jsPluginTanStackRouterDummyRuleMap: DummyRuleMap = {
+  'js-plugin-tanstack-router/create-route-property-order': 'error',
+};

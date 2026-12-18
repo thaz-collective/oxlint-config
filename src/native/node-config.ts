@@ -1,87 +1,80 @@
-import { defineConfig } from 'oxlint';
-
-// /**
-//  * Correctness Rules for Node - Error By Default
-//  */
-// export const nodeCorrectnessConfig = defineConfig({
-//   plugins: ['node'],
-//   rules: {},
-// });
-
-// /**
-//  * Nursery Rules for Node - Off By Default
-//  */
-// export const nodeNurseryConfig = defineConfig({
-//   plugins: ['node'],
-//   rules: {},
-// });
-
-// /**
-//  * Pedantic Rules for Node - Off By Default
-//  */
-// export const nodePedanticConfig = defineConfig({
-//   plugins: ['node'],
-//   rules: {},
-// });
-
-// /**
-//  * Perf Rules for Node - Error By Default
-//  */
-// export const nodePerfConfig = defineConfig({
-//   plugins: ['node'],
-//   rules: {},
-// });
+import type { DummyRuleMap } from 'oxlint';
 
 /**
- * Restriction Rules for Node - Off By Default
+ * All Correctness Rule Map for Node configured - Error By Default with customizations
+ *
+ * Currently, there are no rules here
  */
-export const nodeRestrictionConfig = defineConfig({
-  plugins: ['node'],
-  rules: {
-    // 'node/handle-callback-err': 'error',
-    'node/no-new-require': 'error',
-    'node/no-path-concat': 'error',
-    'node/no-process-env': 'error',
-  },
-});
+export const nodeCorrectnessDummyRuleMap = {} as const satisfies DummyRuleMap;
 
 /**
- * Style Rules for Node - Off By Default
+ * All Nursery Rule Map for Node configured - Off By Default with customizations
+ *
+ * Currently, there are no rules here
  */
-export const nodeStyleConfig = defineConfig({
-  plugins: ['node'],
-  rules: {
-    // 'node/callback-return': 'error',
-    // 'node/global-require': 'error',
-    // 'node/no-exports-assign': 'error',
-    // 'node/no-mixed-requires': 'error',
-    // 'node/no-sync': 'error',
-  },
-});
-
-// /**
-//  * Suspicious Rules for Node - Error By Default
-//  */
-// export const nodeSuspiciousConfig = defineConfig({
-//   plugins: ['node'],
-//   rules: {},
-// });
+export const nodeNurseryDummyRuleMap = {} as const satisfies DummyRuleMap;
 
 /**
- * Rules for Node
+ * All Pedantic Rule Map for Node configured - Off By Default with customizations
+ *
+ * Currently, there are no rules here
  */
-export const nodeConfig = defineConfig({
-  plugins: ['node'],
-  rules: {
-    // No rules in this category
-    // ...nodeCorrectnessConfig.rules,
-    // No rules in this category
-    // ...nodePedanticConfig.rules,
-    // No rules in this category
-    // ...nodePerfConfig.rules,
-    ...nodeRestrictionConfig.rules,
-    ...nodeStyleConfig.rules,
-    // No rules in this category
-    // ...nodeSuspiciousConfig.rules,
-  },
-});
+export const nodePedanticDummyRuleMap = {} as const satisfies DummyRuleMap;
+
+/**
+ * All Perf Rule Map for Node configured - Error By Default with customizations
+ *
+ * Currently, there are no rules here
+ */
+export const nodePerfDummyRuleMap = {} as const satisfies DummyRuleMap;
+
+/**
+ * All Restriction Rule Map for Node configured - Off By Default with customizations
+ */
+export const nodeRestrictionDummyRuleMap = {
+  // node/callback-return, promise/no-callback-in-promise, promise/no-promise-in-callback, promise/prefer-await-to-callbacks
+  'node/handle-callback-err': ['off'],
+  // import/no-dynamic-require, node/global-require, node/no-mixed-requires, typescript/no-require-imports
+  'node/no-new-require': ['error'],
+  // unicorn/prefer-import-meta-properties
+  'node/no-path-concat': ['error'],
+  // unicorn/no-process-exit
+  'node/no-process-env': ['error'],
+  // unicorn/prefer-top-level-await
+  'node/no-top-level-await': ['off'],
+} as const satisfies DummyRuleMap;
+
+/**
+ * All Style Rule Map for Node configured - Off By Default with customizations
+ */
+export const nodeStyleDummyRuleMap = {
+  // node/handle-callback-err, promise/no-callback-in-promise, promise/no-promise-in-callback, promise/prefer-await-to-callbacks
+  'node/callback-return': ['off'],
+  // node/no-exports-assign
+  'node/exports-style': ['off'],
+  // import/no-dynamic-require, node/no-mixed-requires, node/no-new-require, typescript/no-require-imports
+  'node/global-require': ['off'],
+  // import/no-dynamic-require, node/global-require, node/no-new-require, typescript/no-require-imports
+  'node/no-mixed-requires': ['off'],
+  'node/no-sync': ['off'],
+} as const satisfies DummyRuleMap;
+
+/**
+ * All Suspicious Rule Map for Node configured - Error By Default with customizations
+ */
+export const nodeSuspiciousDummyRuleMap = {
+  // node/exports-style
+  'node/no-exports-assign': ['error'],
+} as const satisfies DummyRuleMap;
+
+/**
+ * Rule Map for Node
+ */
+export const nodeRuleMap = {
+  ...nodeCorrectnessDummyRuleMap,
+  ...nodePedanticDummyRuleMap,
+  ...nodePerfDummyRuleMap,
+  ...nodeRestrictionDummyRuleMap,
+  ...nodeStyleDummyRuleMap,
+  ...nodeSuspiciousDummyRuleMap,
+} as const satisfies DummyRuleMap;

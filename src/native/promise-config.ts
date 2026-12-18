@@ -1,101 +1,88 @@
-import { defineConfig } from 'oxlint';
+import type { DummyRuleMap } from 'oxlint';
 
 /**
- * Correctness Rules for Promise - Error By Default
+ * All Correctness Rule Map for Promise configured - Error By Default with customizations
  */
-export const promiseCorrectnessConfig = defineConfig({
-  plugins: ['promise'],
-  rules: {
-    // 'promise/no-callback-in-promise': 'off',
-    // 'promise/no-new-statics': 'off',
-    // 'promise/valid-params': 'off',
-    // 'promise/no-return-in-finally': 'off',
-  },
-});
-
-// /**
-//  * Nursery Rules for Promise - Off By Default
-//  */
-export const promiseNurseryConfig = defineConfig({
-  plugins: ['promise'],
-  rules: {
-    // 'promise/no-return-in-finally': 'off',
-  },
-});
-
-// /**
-//  * Pedantic Rules for Promise - Off By Default
-//  */
-// export const promisePedanticConfig = defineConfig({
-//   plugins: ['promise'],
-//   rules: {},
-// });
-
-// /**
-//  * Perf Rules for Promise - Error By Default
-//  */
-// export const promisePerfConfig = defineConfig({
-//   plugins: ['promise'],
-//   rules: {},
-// });
+export const promiseCorrectnessDummyRuleMap = {
+  // node/callback-return, node/handle-callback-err, promise/no-promise-in-callback, promise/prefer-await-to-callbacks
+  'promise/no-callback-in-promise': ['error'],
+  // promise/spec-only, promise/valid-params
+  'promise/no-new-statics': ['error'],
+  // promise/no-new-statics, promise/spec-only
+  'promise/valid-params': ['error'],
+} as const satisfies DummyRuleMap;
 
 /**
- * Restriction Rules for Promise - Off By Default
+ * All Nursery Rule Map for Promise configured - Off By Default with customizations
  */
-export const promiseRestrictionConfig = defineConfig({
-  plugins: ['promise'],
-  rules: {
-    'promise/catch-or-return': 'error',
-    'promise/spec-only': 'error',
-  },
-});
+export const promiseNurseryDummyRuleMap = {
+  // eslint/no-unsafe-finally
+  'promise/no-return-in-finally': ['off'],
+} as const satisfies DummyRuleMap;
 
 /**
- * Style Rules for Promise - Off By Default
+ * All Pedantic Rule Map for Promise configured - Off By Default with customizations
+ *
+ * Currently, there are no rules here
  */
-export const promiseStyleConfig = defineConfig({
-  plugins: ['promise'],
-  rules: {
-    'promise/avoid-new': 'error',
-    'promise/no-nesting': 'error',
-    'promise/no-return-wrap': 'error',
-    'promise/param-names': 'error',
-    'promise/prefer-await-to-callbacks': 'error',
-    'promise/prefer-await-to-then': [
-      'error',
-      {
-        strict: true,
-      },
-    ],
-    'promise/prefer-catch': 'error',
-  },
-});
+export const promisePedanticDummyRuleMap = {} as const satisfies DummyRuleMap;
 
 /**
- * Suspicious Rules for Promise - Error By Default
+ * All Perf Rule Map for Promise configured - Error By Default with customizations
+ *
+ * Currently, there are no rules here
  */
-export const promiseSuspiciousConfig = defineConfig({
-  plugins: ['promise'],
-  rules: {
-    // 'promise/always-return': 'off',
-    // 'promise/no-multiple-resolved': 'off',
-    // 'promise/no-promise-in-callback': 'off',
-  },
-});
+export const promisePerfDummyRuleMap = {} as const satisfies DummyRuleMap;
 
 /**
- * Rules for Promise
+ * All Restriction Rule Map for Promise configured - Off By Default with customizations
  */
-export const promiseConfig = defineConfig({
-  plugins: ['promise'],
-  rules: {
-    ...promiseCorrectnessConfig.rules,
-    // No rules in this category
-    // ...promisePedanticConfig.rules,
-    // No rules in this category
-    // ...promisePerfConfig.rules,
-    ...promiseRestrictionConfig.rules,
-    ...promiseStyleConfig.rules,
-    ...promiseSuspiciousConfig.rules,
-  },
-});
+export const promiseRestrictionDummyRuleMap = {
+  // oxc/no-async-endpoint-handlers, typescript/no-floating-promises, typescript/no-misused-promises
+  'promise/catch-or-return': ['error'],
+  // promise/no-new-statics, promise/valid-params
+  'promise/spec-only': ['error'],
+} as const satisfies DummyRuleMap;
+
+/**
+ * All Style Rule Map for Promise configured - Off By Default with customizations
+ */
+export const promiseStyleDummyRuleMap = {
+  'promise/avoid-new': ['error'],
+  // promise/prefer-await-to-then, promise/prefer-catch
+  'promise/no-nesting': ['error'],
+  // unicorn/no-useless-promise-resolve-reject
+  'promise/no-return-wrap': ['error'],
+  // react/jsx-handler-names, unicorn/catch-error-name
+  'promise/param-names': ['error'],
+  // node/callback-return, node/handle-callback-err, oxc/no-async-await, promise/no-callback-in-promise, promise/no-promise-in-callback, promise/prefer-await-to-then
+  'promise/prefer-await-to-callbacks': ['error'],
+  // oxc/no-async-await, promise/no-nesting, promise/prefer-await-to-callbacks, promise/prefer-catch
+  'promise/prefer-await-to-then': ['error', { strict: true }],
+  // promise/no-nesting, promise/prefer-await-to-then
+  'promise/prefer-catch': ['error'],
+} as const satisfies DummyRuleMap;
+
+/**
+ * All Suspicious Rule Map for Promise configured - Error By Default with customizations
+ */
+export const promiseSuspiciousDummyRuleMap = {
+  // eslint/array-callback-return, eslint/getter-return, typescript/consistent-return
+  'promise/always-return': ['error'],
+  // eslint/no-async-promise-executor, eslint/no-promise-executor-return
+  'promise/no-multiple-resolved': ['error'],
+  // node/callback-return, node/handle-callback-err, promise/no-callback-in-promise, promise/prefer-await-to-callbacks
+  'promise/no-promise-in-callback': ['error'],
+} as const satisfies DummyRuleMap;
+
+/**
+ * Rule Map for Promise
+ */
+export const promiseRuleMap = {
+  ...promiseCorrectnessDummyRuleMap,
+  ...promisePedanticDummyRuleMap,
+  ...promisePerfDummyRuleMap,
+  ...promiseRestrictionDummyRuleMap,
+  ...promiseStyleDummyRuleMap,
+  ...promiseSuspiciousDummyRuleMap,
+} as const satisfies DummyRuleMap;

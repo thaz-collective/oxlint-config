@@ -16,7 +16,8 @@ The purpose of this project is to have a common starting point for linting confi
 
   ```ts
   import { defineConfig } from 'vite-plus';
-  import { nativeConfig } from '@thaz/oxlint-config';
+
+  import { base } from '@thaz/oxlint-config';
 
   export default defineConfig({
     // Recommended to have a staged step to run fixes
@@ -37,7 +38,7 @@ The purpose of this project is to have a common starting point for linting confi
     },
     // Config goes here. You can override parts and spread only items you want or whole config as is.
     lint: {
-      extends: [nativeConfig],
+      extends: [base],
       options: { typeAware: true, typeCheck: true },
     },
   });

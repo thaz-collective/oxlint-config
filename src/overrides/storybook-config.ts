@@ -1,18 +1,12 @@
-import { defineConfig } from 'oxlint';
+import type { DummyRuleMap, OxlintOverride } from 'oxlint';
 
-export const storyBookConfigRules = defineConfig({
-  rules: {
-    // In storybook code we may need default exports
-    'import/no-default-export': 'off',
-  },
-});
+export const storyBookDummyRuleMap: DummyRuleMap = {
+  // In storybook code we may need default exports
+  'import/no-default-export': 'off',
+} as const;
 
-export const storyBookConfig = defineConfig({
-  overrides: [
-    {
-      files: ['**/src/**/*.stories.{ts,tsx}', '**/.storybook/**'],
+export const storyBookOverride: OxlintOverride = {
+  files: ['**/src/**/*.stories.{ts,tsx}', '**/.storybook/**'],
 
-      rules: storyBookConfigRules.rules,
-    },
-  ],
-});
+  rules: storyBookDummyRuleMap,
+} as const;

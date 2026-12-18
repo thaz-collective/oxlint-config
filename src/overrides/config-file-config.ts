@@ -1,13 +1,12 @@
-import { defineConfig } from 'oxlint';
+import type { DummyRuleMap, OxlintOverride } from 'oxlint';
 
-export const configFileConfig = defineConfig({
-  overrides: [
-    {
-      files: ['**/*.config.ts'],
+export const configFileDummyRuleMap: DummyRuleMap = {
+  // In config files we need default exports
+  'import/no-default-export': 'off',
+} as const;
 
-      rules: {
-        'import/no-default-export': 'off',
-      },
-    },
-  ],
-});
+export const configFileOverride: OxlintOverride = {
+  files: ['**/*.config.ts'],
+
+  rules: configFileDummyRuleMap,
+} as const;

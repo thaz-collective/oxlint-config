@@ -1,114 +1,127 @@
-import { defineConfig } from 'oxlint';
+import type { DummyRuleMap } from 'oxlint';
 
 /**
- * Correctness Rules for jsx-a11y - Error By Default
+ * All Correctness Rule Map for jsx-a11y configured - Error By Default with customizations
  */
-export const jsxA11yCorrectnessConfig = defineConfig({
-  plugins: ['jsx-a11y'],
-  rules: {
-    // 'jsx-a11y/alt-text': 'off',
-    // 'jsx-a11y/anchor-has-content': 'off',
-    // 'jsx-a11y/anchor-is-valid': 'off',
-    // 'jsx-a11y/aria-activedescendant-has-tabindex': 'off',
-    // 'jsx-a11y/aria-props': 'off',
-    // 'jsx-a11y/aria-proptypes': 'off',
-    // 'jsx-a11y/aria-role': 'off',
-    // 'jsx-a11y/aria-unsupported-elements': 'off',
-    // 'jsx-a11y/autocomplete-valid': 'off',
-    // 'jsx-a11y/click-events-have-key-events': 'off',
-    // 'jsx-a11y/control-has-associated-label': 'off',
-    // 'jsx-a11y/heading-has-content': 'off',
-    // 'jsx-a11y/html-has-lang': 'off',
-    // 'jsx-a11y/iframe-has-title': 'off',
-    // 'jsx-a11y/img-redundant-alt': 'off',
-    // 'jsx-a11y/interactive-supports-focus': 'off',
-    // 'jsx-a11y/label-has-associated-control': 'off',
-    // 'jsx-a11y/lang': 'off',
-    // 'jsx-a11y/media-has-caption': 'off',
-    // 'jsx-a11y/mouse-events-have-key-events': 'off',
-    // 'jsx-a11y/no-access-key': 'off',
-    // 'jsx-a11y/no-aria-hidden-on-focusable': 'off',
-    // 'jsx-a11y/no-autofocus': 'off',
-    // 'jsx-a11y/no-distracting-elements': 'off',
-    // 'jsx-a11y/no-interactive-element-to-noninteractive-role': 'off',
-    // 'jsx-a11y/no-noninteractive-element-interactions': 'off',
-    // 'jsx-a11y/no-noninteractive-element-to-interactive-role': 'off',
-    // 'jsx-a11y/no-noninteractive-tabindex': 'off',
-    // 'jsx-a11y/no-redundant-roles': 'off',
-    // 'jsx-a11y/no-static-element-interactions': 'off',
-    // 'jsx-a11y/prefer-tag-over-role': 'off',
-    // 'jsx-a11y/role-has-required-aria-props': 'off',
-    // 'jsx-a11y/role-supports-aria-props': 'off',
-    // 'jsx-a11y/scope': 'off',
-    // 'jsx-a11y/tabindex-no-positive': 'off',
-  },
-});
-
-// /**
-//  * Nursery Rules for jsx-a11y - Off By Default
-//  */
-// export const jsxA11yNurseryConfig = defineConfig({
-//   plugins: ['jsx-a11y'],
-//   rules: {},
-// });
-
-// /**
-//  * Pedantic Rules for jsx-a11y - Off By Default
-//  */
-// export const jsxA11yPedanticConfig = defineConfig({
-//   plugins: ['jsx-a11y'],
-//   rules: {},
-// });
-
-// /**
-//  * Perf Rules for jsx-a11y - Error By Default
-//  */
-// export const jsxA11yPerfConfig = defineConfig({
-//   plugins: ['jsx-a11y'],
-//   rules: {},
-// });
+export const jsxA11yCorrectnessDummyRuleMap = {
+  // jsx-a11y/img-redundant-alt
+  'jsx-a11y/alt-text': ['error'],
+  // jsx-a11y/anchor-ambiguous-text, jsx-a11y/anchor-is-valid, jsx-a11y/heading-has-content
+  'jsx-a11y/anchor-has-content': ['error'],
+  // eslint/no-script-url, jsx-a11y/anchor-ambiguous-text, jsx-a11y/anchor-has-content, react/jsx-no-script-url
+  'jsx-a11y/anchor-is-valid': ['error'],
+  // jsx-a11y/no-noninteractive-tabindex, jsx-a11y/tabindex-no-positive
+  'jsx-a11y/aria-activedescendant-has-tabindex': ['error'],
+  // jsx-a11y/aria-proptypes, jsx-a11y/aria-unsupported-elements, jsx-a11y/role-has-required-aria-props, jsx-a11y/role-supports-aria-props
+  'jsx-a11y/aria-props': ['error'],
+  // jsx-a11y/aria-props, jsx-a11y/aria-unsupported-elements, jsx-a11y/role-has-required-aria-props, jsx-a11y/role-supports-aria-props
+  'jsx-a11y/aria-proptypes': ['error'],
+  // jsx-a11y/no-interactive-element-to-noninteractive-role, jsx-a11y/no-noninteractive-element-to-interactive-role, jsx-a11y/no-redundant-roles, jsx-a11y/prefer-tag-over-role
+  'jsx-a11y/aria-role': ['error'],
+  // jsx-a11y/aria-props, jsx-a11y/aria-proptypes, jsx-a11y/role-has-required-aria-props, jsx-a11y/role-supports-aria-props
+  'jsx-a11y/aria-unsupported-elements': ['error'],
+  'jsx-a11y/autocomplete-valid': ['error'],
+  // jsx-a11y/mouse-events-have-key-events
+  'jsx-a11y/click-events-have-key-events': ['error'],
+  // jsx-a11y/label-has-associated-control
+  'jsx-a11y/control-has-associated-label': ['error'],
+  // jsx-a11y/anchor-has-content
+  'jsx-a11y/heading-has-content': ['error'],
+  // jsx-a11y/lang
+  'jsx-a11y/html-has-lang': ['error'],
+  // react/iframe-missing-sandbox
+  'jsx-a11y/iframe-has-title': ['error'],
+  // jsx-a11y/alt-text
+  'jsx-a11y/img-redundant-alt': ['error'],
+  // jsx-a11y/no-aria-hidden-on-focusable, jsx-a11y/no-autofocus, jsx-a11y/no-noninteractive-element-interactions, jsx-a11y/no-static-element-interactions
+  'jsx-a11y/interactive-supports-focus': ['error'],
+  // jsx-a11y/control-has-associated-label
+  'jsx-a11y/label-has-associated-control': ['error'],
+  // jsx-a11y/html-has-lang
+  'jsx-a11y/lang': ['error'],
+  'jsx-a11y/media-has-caption': ['error'],
+  // jsx-a11y/click-events-have-key-events
+  'jsx-a11y/mouse-events-have-key-events': ['error'],
+  'jsx-a11y/no-access-key': ['error'],
+  // jsx-a11y/interactive-supports-focus, jsx-a11y/no-autofocus
+  'jsx-a11y/no-aria-hidden-on-focusable': ['error'],
+  // jsx-a11y/interactive-supports-focus, jsx-a11y/no-aria-hidden-on-focusable
+  'jsx-a11y/no-autofocus': ['error'],
+  'jsx-a11y/no-distracting-elements': ['error'],
+  // jsx-a11y/aria-role, jsx-a11y/no-noninteractive-element-to-interactive-role, jsx-a11y/no-redundant-roles, jsx-a11y/prefer-tag-over-role
+  'jsx-a11y/no-interactive-element-to-noninteractive-role': ['error'],
+  // jsx-a11y/interactive-supports-focus, jsx-a11y/no-static-element-interactions
+  'jsx-a11y/no-noninteractive-element-interactions': ['error'],
+  // jsx-a11y/aria-role, jsx-a11y/no-interactive-element-to-noninteractive-role, jsx-a11y/no-redundant-roles, jsx-a11y/prefer-tag-over-role
+  'jsx-a11y/no-noninteractive-element-to-interactive-role': ['error'],
+  // jsx-a11y/aria-activedescendant-has-tabindex, jsx-a11y/tabindex-no-positive
+  'jsx-a11y/no-noninteractive-tabindex': ['error'],
+  // jsx-a11y/aria-role, jsx-a11y/no-interactive-element-to-noninteractive-role, jsx-a11y/no-noninteractive-element-to-interactive-role, jsx-a11y/prefer-tag-over-role
+  'jsx-a11y/no-redundant-roles': ['error'],
+  // jsx-a11y/interactive-supports-focus, jsx-a11y/no-noninteractive-element-interactions
+  'jsx-a11y/no-static-element-interactions': ['error'],
+  // jsx-a11y/aria-role, jsx-a11y/no-interactive-element-to-noninteractive-role, jsx-a11y/no-noninteractive-element-to-interactive-role, jsx-a11y/no-redundant-roles
+  'jsx-a11y/prefer-tag-over-role': ['error'],
+  // jsx-a11y/aria-props, jsx-a11y/aria-proptypes, jsx-a11y/aria-unsupported-elements, jsx-a11y/role-supports-aria-props
+  'jsx-a11y/role-has-required-aria-props': ['error'],
+  // jsx-a11y/aria-props, jsx-a11y/aria-proptypes, jsx-a11y/aria-unsupported-elements, jsx-a11y/role-has-required-aria-props
+  'jsx-a11y/role-supports-aria-props': ['error'],
+  'jsx-a11y/scope': ['error'],
+  // jsx-a11y/aria-activedescendant-has-tabindex, jsx-a11y/no-noninteractive-tabindex
+  'jsx-a11y/tabindex-no-positive': ['error'],
+} as const satisfies DummyRuleMap;
 
 /**
- * Restriction Rules for jsx-a11y - Off By Default
+ * All Nursery Rule Map for jsx-a11y configured - Off By Default with customizations
+ *
+ * Currently, there are no rules here
  */
-export const jsxA11yRestrictionConfig = defineConfig({
-  plugins: ['jsx-a11y'],
-  rules: {
-    // 'jsx-a11y/anchor-ambiguous-text': 'error',
-  },
-});
-
-// /**
-//  * Style Rules for jsx-a11y - Off By Default
-//  */
-// export const jsxA11yStyleConfig = defineConfig({
-//   plugins: ['jsx-a11y'],
-//   rules: {},
-// });
-
-// /**
-//  * Suspicious Rules for jsx-a11y - Error By Default
-//  */
-// export const jsxA11ySuspiciousConfig = defineConfig({
-//   plugins: ['jsx-a11y'],
-//   rules: {},
-// });
+export const jsxA11yNurseryDummyRuleMap = {} as const satisfies DummyRuleMap;
 
 /**
- * Rules for jsx-a11y
+ * All Pedantic Rule Map for jsx-a11y configured - Off By Default with customizations
+ *
+ * Currently, there are no rules here
  */
-export const jsxA11yConfig = defineConfig({
-  plugins: ['jsx-a11y'],
-  rules: {
-    ...jsxA11yCorrectnessConfig.rules,
-    // No rules in this category
-    // ...jsxA11yPedanticConfig.rules,
-    // No rules in this category
-    // ...jsxA11yPerfConfig.rules,
-    ...jsxA11yRestrictionConfig.rules,
-    // No rules in this category
-    // ...jsxA11yStyleConfig.rules,
-    // No rules in this category
-    // ...jsxA11ySuspiciousConfig.rules,
-  },
-});
+export const jsxA11yPedanticDummyRuleMap = {} as const satisfies DummyRuleMap;
+
+/**
+ * All Perf Rule Map for jsx-a11y configured - Error By Default with customizations
+ *
+ * Currently, there are no rules here
+ */
+export const jsxA11yPerfDummyRuleMap = {} as const satisfies DummyRuleMap;
+
+/**
+ * All Restriction Rule Map for jsx-a11y configured - Off By Default with customizations
+ */
+export const jsxA11yRestrictionDummyRuleMap = {
+  // jsx-a11y/anchor-has-content, jsx-a11y/anchor-is-valid
+  'jsx-a11y/anchor-ambiguous-text': ['off'],
+} as const satisfies DummyRuleMap;
+
+/**
+ * All Style Rule Map for jsx-a11y configured - Off By Default with customizations
+ *
+ * Currently, there are no rules here
+ */
+export const jsxA11yStyleDummyRuleMap = {} as const satisfies DummyRuleMap;
+
+/**
+ * All Suspicious Rule Map for jsx-a11y configured - Error By Default with customizations
+ *
+ * Currently, there are no rules here
+ */
+export const jsxA11ySuspiciousDummyRuleMap = {} as const satisfies DummyRuleMap;
+
+/**
+ * Rule Map for jsx-a11y
+ */
+export const jsxA11yRuleMap = {
+  ...jsxA11yCorrectnessDummyRuleMap,
+  ...jsxA11yPedanticDummyRuleMap,
+  ...jsxA11yPerfDummyRuleMap,
+  ...jsxA11yRestrictionDummyRuleMap,
+  ...jsxA11yStyleDummyRuleMap,
+  ...jsxA11ySuspiciousDummyRuleMap,
+} as const satisfies DummyRuleMap;
