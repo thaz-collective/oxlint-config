@@ -3,7 +3,7 @@ import type { DummyRuleMap } from 'oxlint';
 /**
  * All Correctness Rule Map for JSDoc configured - Error By Default with customizations
  */
-export const jsdocCorrectnessDummyRuleMap = {
+export const jsdocCorrectnessDummyRuleMap: DummyRuleMap = {
   // jsdoc/require-property, jsdoc/require-property-description, jsdoc/require-property-name, jsdoc/require-property-type
   'jsdoc/check-property-names': ['error'],
   'jsdoc/check-tag-names': ['error'],
@@ -19,19 +19,19 @@ export const jsdocCorrectnessDummyRuleMap = {
   'jsdoc/require-property-type': ['error'],
   // jsdoc/require-yields-description, jsdoc/require-yields-type
   'jsdoc/require-yields': ['error'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * All Nursery Rule Map for JSDoc configured - Off By Default with customizations
  *
  * Currently, there are no rules here
  */
-export const jsdocNurseryDummyRuleMap = {} as const satisfies DummyRuleMap;
+export const jsdocNurseryDummyRuleMap: DummyRuleMap = {} as const;
 
 /**
  * All Pedantic Rule Map for JSDoc configured - Off By Default with customizations
  */
-export const jsdocPedanticDummyRuleMap = {
+export const jsdocPedanticDummyRuleMap: DummyRuleMap = {
   // jsdoc/require-param-description, jsdoc/require-param-name, jsdoc/require-param-type
   'jsdoc/require-param': ['off'],
   // jsdoc/require-param, jsdoc/require-param-name, jsdoc/require-param-type
@@ -50,51 +50,51 @@ export const jsdocPedanticDummyRuleMap = {
   'jsdoc/require-throws-type': ['off'],
   // jsdoc/require-yields, jsdoc/require-yields-description
   'jsdoc/require-yields-type': ['off'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * All Perf Rule Map for JSDoc configured - Error By Default with customizations
  *
  * Currently, there are no rules here
  */
-export const jsdocPerfDummyRuleMap = {} as const satisfies DummyRuleMap;
+export const jsdocPerformanceDummyRuleMap: DummyRuleMap = {} as const;
 
 /**
  * All Restriction Rule Map for JSDoc configured - Off By Default with customizations
  */
-export const jsdocRestrictionDummyRuleMap = {
+export const jsdocRestrictionDummyRuleMap: DummyRuleMap = {
   'jsdoc/check-access': ['error'],
   // jsdoc/no-blank-blocks
   'jsdoc/empty-tags': ['error'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * All Style Rule Map for JSDoc configured - Off By Default with customizations
  */
-export const jsdocStyleDummyRuleMap = {
+export const jsdocStyleDummyRuleMap: DummyRuleMap = {
   // jsdoc/empty-tags
   'jsdoc/no-blank-blocks': ['error'],
   // jsdoc/require-throws-type
   'jsdoc/require-throws-description': ['error'],
   // jsdoc/require-yields, jsdoc/require-yields-type
   'jsdoc/require-yields-description': ['error'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * All Suspicious Rule Map for JSDoc configured - Error By Default with customizations
  *
  * Currently, there are no rules here
  */
-export const jsdocSuspiciousDummyRuleMap = {} as const satisfies DummyRuleMap;
+export const jsdocSuspiciousDummyRuleMap: DummyRuleMap = {} as const;
 
 /**
  * Rule Map for JSDoc
  */
-export const jsdocRuleMap = {
+export const jsdocDummyRuleMap: DummyRuleMap = {
   ...jsdocCorrectnessDummyRuleMap,
   ...jsdocPedanticDummyRuleMap,
-  ...jsdocPerfDummyRuleMap,
+  ...jsdocPerformanceDummyRuleMap,
   ...jsdocRestrictionDummyRuleMap,
   ...jsdocStyleDummyRuleMap,
   ...jsdocSuspiciousDummyRuleMap,
-} as const satisfies DummyRuleMap;
+} as const;

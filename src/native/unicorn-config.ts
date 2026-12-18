@@ -3,7 +3,7 @@ import type { DummyRuleMap } from 'oxlint';
 /**
  * All Correctness Rule Map for Unicorn configured - Error By Default with customizations
  */
-export const unicornCorrectnessDummyRuleMap = {
+export const unicornCorrectnessDummyRuleMap: DummyRuleMap = {
   // unicorn/no-single-promise-in-promise-methods
   'unicorn/no-await-in-promise-methods': ['error'],
   'unicorn/no-empty-file': ['error'],
@@ -27,20 +27,20 @@ export const unicornCorrectnessDummyRuleMap = {
   'unicorn/prefer-set-size': ['error'],
   // typescript/prefer-string-starts-ends-with
   'unicorn/prefer-string-starts-ends-with': ['error'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * All Nursery Rule Map for Unicorn configured - Off By Default with customizations
  */
-export const unicornNurseryDummyRuleMap = {
+export const unicornNurseryDummyRuleMap: DummyRuleMap = {
   // unicorn/consistent-empty-array-spread, unicorn/no-useless-fallback-in-spread, unicorn/no-useless-spread
   'unicorn/no-useless-iterator-to-array': ['off'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * All Pedantic Rule Map for Unicorn configured - Off By Default with customizations
  */
-export const unicornPedanticDummyRuleMap = {
+export const unicornPedanticDummyRuleMap: DummyRuleMap = {
   'unicorn/consistent-assert': ['error'],
   // unicorn/no-useless-fallback-in-spread, unicorn/no-useless-iterator-to-array, unicorn/no-useless-spread
   'unicorn/consistent-empty-array-spread': ['error'],
@@ -125,24 +125,24 @@ export const unicornPedanticDummyRuleMap = {
   'unicorn/prefer-type-error': ['error'],
   // unicorn/explicit-timer-delay, unicorn/require-array-join-separator
   'unicorn/require-number-to-fixed-digits-argument': ['error'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * All Perf Rule Map for Unicorn configured - Error By Default with customizations
  */
-export const unicornPerfDummyRuleMap = {
+export const unicornPerformanceDummyRuleMap: DummyRuleMap = {
   // typescript/prefer-find
   'unicorn/prefer-array-find': ['error'],
   // unicorn/no-magic-array-flat-depth, unicorn/no-unnecessary-array-flat-depth, unicorn/prefer-array-flat
   'unicorn/prefer-array-flat-map': ['error'],
   // unicorn/prefer-set-size
   'unicorn/prefer-set-has': ['error'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * All Restriction Rule Map for Unicorn configured - Off By Default with customizations
  */
-export const unicornRestrictionDummyRuleMap = {
+export const unicornRestrictionDummyRuleMap: DummyRuleMap = {
   // import/no-namespace
   'unicorn/import-style': ['off'],
   // react/rule-suppression, typescript/ban-ts-comment, typescript/ban-tslint-comment, typescript/prefer-ts-expect-error
@@ -168,12 +168,12 @@ export const unicornRestrictionDummyRuleMap = {
   'unicorn/prefer-node-protocol': ['error'],
   // eslint/radix, oxc/number-arg-out-of-range
   'unicorn/prefer-number-properties': ['error'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * All Style Rule Map for Unicorn configured - Off By Default with customizations
  */
-export const unicornStyleDummyRuleMap = {
+export const unicornStyleDummyRuleMap: DummyRuleMap = {
   // promise/param-names, react/jsx-handler-names, typescript/use-unknown-in-catch-callback-variable, unicorn/prefer-optional-catch-binding
   'unicorn/catch-error-name': ['error'],
   // unicorn/prefer-structured-clone
@@ -259,12 +259,12 @@ export const unicornStyleDummyRuleMap = {
   'unicorn/text-encoding-identifier-case': ['error'],
   // eslint/no-throw-literal, oxc/missing-throw, typescript/only-throw-error, unicorn/custom-error-definition, unicorn/error-message, unicorn/no-useless-error-capture-stack-trace, unicorn/prefer-type-error
   'unicorn/throw-new-error': ['error'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * All Suspicious Rule Map for Unicorn configured - Error By Default with customizations
  */
-export const unicornSuspiciousDummyRuleMap = {
+export const unicornSuspiciousDummyRuleMap: DummyRuleMap = {
   // eslint/no-inner-declarations, eslint/no-loop-func
   'unicorn/consistent-function-scoping': ['error'],
   // eslint/accessor-pairs, eslint/grouped-accessor-pairs, typescript/related-getter-setter-pairs
@@ -285,16 +285,16 @@ export const unicornSuspiciousDummyRuleMap = {
   // import/no-empty-named-blocks, unicorn/require-module-attributes
   'unicorn/require-module-specifiers': ['error'],
   'unicorn/require-post-message-target-origin': ['error'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * Rule Map for Unicorn
  */
-export const unicornRuleMap = {
+export const unicornDummyRuleMap: DummyRuleMap = {
   ...unicornCorrectnessDummyRuleMap,
   ...unicornPedanticDummyRuleMap,
-  ...unicornPerfDummyRuleMap,
+  ...unicornPerformanceDummyRuleMap,
   ...unicornRestrictionDummyRuleMap,
   ...unicornStyleDummyRuleMap,
   ...unicornSuspiciousDummyRuleMap,
-} as const satisfies DummyRuleMap;
+} as const;

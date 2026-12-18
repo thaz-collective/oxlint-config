@@ -3,7 +3,7 @@ import type { DummyRuleMap } from 'oxlint';
 /**
  * All Correctness Rule Map for ESLint configured - Error By Default with customizations
  */
-export const eslintCorrectnessDummyRuleMap = {
+export const eslintCorrectnessDummyRuleMap: DummyRuleMap = {
   // eslint/no-this-before-super
   'eslint/constructor-super': ['error'],
   // eslint/no-unmodified-loop-condition, eslint/no-unreachable-loop
@@ -108,12 +108,12 @@ export const eslintCorrectnessDummyRuleMap = {
   'eslint/use-isnan': ['error'],
   // unicorn/no-instanceof-array, unicorn/no-instanceof-builtins, unicorn/no-typeof-undefined
   'eslint/valid-typeof': ['error'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * All Nursery Rule Map for ESLint configured - Off By Default with customizations
  */
-export const eslintNurseryDummyRuleMap = {
+export const eslintNurseryDummyRuleMap: DummyRuleMap = {
   // eslint/id-denylist, eslint/no-restricted-globals, eslint/no-restricted-imports, eslint/no-restricted-properties, typescript/no-restricted-types
   'eslint/no-restricted-exports': ['off'],
   // eslint/no-implicit-globals, eslint/no-restricted-globals, react/jsx-no-undef, react/react-in-jsx-scope, unicorn/prefer-global-this
@@ -122,12 +122,12 @@ export const eslintNurseryDummyRuleMap = {
   'eslint/no-unreachable-loop': ['off'],
   // eslint/no-unassigned-vars, eslint/no-unused-vars, oxc/only-used-in-recursion
   'eslint/no-useless-assignment': ['off'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * All Pedantic Rule Map for ESLint configured - Off By Default with customizations
  */
-export const eslintPedanticDummyRuleMap = {
+export const eslintPedanticDummyRuleMap: DummyRuleMap = {
   // eslint/grouped-accessor-pairs, typescript/related-getter-setter-pairs, unicorn/no-accessor-recursion
   'eslint/accessor-pairs': ['error'],
   // eslint/getter-return, promise/always-return, typescript/consistent-return
@@ -189,21 +189,21 @@ export const eslintPedanticDummyRuleMap = {
   // eslint/init-declarations, eslint/one-var
   'eslint/sort-vars': ['off'],
   'eslint/symbol-description': ['error'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * All Perf Rule Map for ESLint configured - Error By Default with customizations
  */
-export const eslintPerfDummyRuleMap = {
+export const eslintPerformanceDummyRuleMap: DummyRuleMap = {
   'eslint/no-await-in-loop': ['error'],
   // eslint/prefer-spread, unicorn/prefer-reflect-apply, unicorn/prefer-spread
   'eslint/no-useless-call': ['error'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * All Restriction Rule Map for ESLint configured - Off By Default with customizations
  */
-export const eslintRestrictionDummyRuleMap = {
+export const eslintRestrictionDummyRuleMap: DummyRuleMap = {
   'eslint/class-methods-use-this': ['off'],
   // eslint/max-depth, eslint/max-nested-callbacks, react/jsx-max-depth, unicorn/max-nested-calls, vitest/max-nested-describe
   'eslint/complexity': ['off'],
@@ -245,12 +245,12 @@ export const eslintRestrictionDummyRuleMap = {
   'eslint/no-void': ['off'],
   // eslint/no-irregular-whitespace
   'eslint/unicode-bom': ['off'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * All Style Rule Map for ESLint configured - Off By Default with customizations
  */
-export const eslintStyleDummyRuleMap = {
+export const eslintStyleDummyRuleMap: DummyRuleMap = {
   'eslint/arrow-body-style': ['off'],
   // eslint/no-inline-comments, eslint/no-warning-comments
   'eslint/capitalized-comments': ['off'],
@@ -350,12 +350,12 @@ export const eslintStyleDummyRuleMap = {
   // eslint/block-scoped-var, eslint/no-var
   'eslint/vars-on-top': ['off'],
   'eslint/yoda': ['error', 'never', { exceptRange: true, onlyEquality: true }],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * All Suspicious Rule Map for ESLint configured - Error By Default with customizations
  */
-export const eslintSuspiciousDummyRuleMap = {
+export const eslintSuspiciousDummyRuleMap: DummyRuleMap = {
   // eslint/no-var, eslint/vars-on-top
   'eslint/block-scoped-var': ['error'],
   'eslint/no-extend-native': ['error'],
@@ -378,16 +378,16 @@ export const eslintSuspiciousDummyRuleMap = {
   'eslint/no-useless-constructor': ['error'],
   // eslint/no-useless-catch
   'eslint/preserve-caught-error': ['error'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * Rule Map for ESLint
  */
-export const eslintRuleMap = {
+export const eslintDummyRuleMap: DummyRuleMap = {
   ...eslintCorrectnessDummyRuleMap,
   ...eslintPedanticDummyRuleMap,
-  ...eslintPerfDummyRuleMap,
+  ...eslintPerformanceDummyRuleMap,
   ...eslintRestrictionDummyRuleMap,
   ...eslintStyleDummyRuleMap,
   ...eslintSuspiciousDummyRuleMap,
-} as const satisfies DummyRuleMap;
+} as const;

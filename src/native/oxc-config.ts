@@ -3,7 +3,7 @@ import type { DummyRuleMap } from 'oxlint';
 /**
  * All Correctness Rule Map for OXC configured - Error By Default with customizations
  */
-export const oxcCorrectnessDummyRuleMap = {
+export const oxcCorrectnessDummyRuleMap: DummyRuleMap = {
   // eslint/prefer-rest-params
   'oxc/bad-array-method-on-arguments': ['error'],
   'oxc/bad-char-at-comparison': ['error'],
@@ -30,37 +30,37 @@ export const oxcCorrectnessDummyRuleMap = {
   'oxc/only-used-in-recursion': ['error'],
   // eslint/no-array-constructor, unicorn/no-array-fill-with-reference-type, unicorn/no-new-array
   'oxc/uninvoked-array-callback': ['error'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * All Nursery Rule Map for OXC configured - Off By Default with customizations
  *
  * Currently, there are no rules here
  */
-export const oxcNurseryDummyRuleMap = {} as const satisfies DummyRuleMap;
+export const oxcNurseryDummyRuleMap: DummyRuleMap = {} as const;
 
 /**
  * All Pedantic Rule Map for OXC configured - Off By Default with customizations
  */
-export const oxcPedanticDummyRuleMap = {
+export const oxcPedanticDummyRuleMap: DummyRuleMap = {
   // eslint/no-dupe-else-if, eslint/no-duplicate-case, unicorn/no-useless-switch-case
   'oxc/branches-sharing-code': ['error'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * All Perf Rule Map for OXC configured - Error By Default with customizations
  */
-export const oxcPerfDummyRuleMap = {
+export const oxcPerformanceDummyRuleMap: DummyRuleMap = {
   // oxc/no-map-spread
   'oxc/no-accumulating-spread': ['error'],
   // oxc/no-accumulating-spread
   'oxc/no-map-spread': ['error'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * All Restriction Rule Map for OXC configured - Off By Default with customizations
  */
-export const oxcRestrictionDummyRuleMap = {
+export const oxcRestrictionDummyRuleMap: DummyRuleMap = {
   // eslint/no-bitwise, unicorn/prefer-math-trunc
   'oxc/bad-bitwise-operator': ['off'],
   // promise/prefer-await-to-callbacks, promise/prefer-await-to-then
@@ -73,19 +73,19 @@ export const oxcRestrictionDummyRuleMap = {
   'oxc/no-optional-chaining': ['off'],
   // eslint/prefer-object-spread, typescript/no-misused-spread
   'oxc/no-rest-spread-properties': ['off'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * All Style Rule Map for OXC configured - Off By Default with customizations
  *
  * Currently, there are no rules here
  */
-export const oxcStyleDummyRuleMap = {} as const satisfies DummyRuleMap;
+export const oxcStyleDummyRuleMap: DummyRuleMap = {} as const;
 
 /**
  * All Suspicious Rule Map for OXC configured - Error By Default with customizations
  */
-export const oxcSuspiciousDummyRuleMap = {
+export const oxcSuspiciousDummyRuleMap: DummyRuleMap = {
   'oxc/approx-constant': ['error'],
   // eslint/logical-assignment-operators, eslint/operator-assignment
   'oxc/misrefactored-assign-op': ['error'],
@@ -93,16 +93,16 @@ export const oxcSuspiciousDummyRuleMap = {
   'oxc/no-async-endpoint-handlers': ['error'],
   // react/no-this-in-sfc, typescript/unbound-method
   'oxc/no-this-in-exported-function': ['error'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * Rule Map for OXC
  */
-export const oxcRuleMap = {
+export const oxcDummyRuleMap: DummyRuleMap = {
   ...oxcCorrectnessDummyRuleMap,
   ...oxcPedanticDummyRuleMap,
-  ...oxcPerfDummyRuleMap,
+  ...oxcPerformanceDummyRuleMap,
   ...oxcRestrictionDummyRuleMap,
   ...oxcStyleDummyRuleMap,
   ...oxcSuspiciousDummyRuleMap,
-} as const satisfies DummyRuleMap;
+} as const;

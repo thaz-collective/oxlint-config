@@ -1,16 +1,16 @@
 import type { OxlintConfig } from 'oxlint';
 
-import { eslintRuleMap } from './native/eslint-config';
-import { importRuleMap } from './native/import-config';
-import { jsdocRuleMap } from './native/jsdoc-config';
-import { jsxA11yRuleMap } from './native/jsx-a11y-config';
-import { nodeRuleMap } from './native/node-config';
-import { oxcRuleMap } from './native/oxc-config';
-import { promiseRuleMap } from './native/promise-config';
-import { reactRuleMap } from './native/react-config';
-import { reactPerfRuleMap } from './native/react-perf-config';
-import { typeScriptRuleMap } from './native/typescript-config';
-import { unicornRuleMap } from './native/unicorn-config';
+import { eslintDummyRuleMap } from './native/eslint-config';
+import { importDummyRuleMap } from './native/import-config';
+import { jsdocDummyRuleMap } from './native/jsdoc-config';
+import { jsxA11yDummyRuleMap } from './native/jsx-a11y-config';
+import { nodeDummyRuleMap } from './native/node-config';
+import { oxcDummyRuleMap } from './native/oxc-config';
+import { promiseDummyRuleMap } from './native/promise-config';
+import { reactDummyRuleMap } from './native/react-config';
+import { reactPerfDummyRuleMap2 } from './native/react-perf-config';
+import { typeScriptDummyRuleMap } from './native/typescript-config';
+import { unicornDummyRuleMap } from './native/unicorn-config';
 import { configFileOverride } from './overrides/config-file-config';
 import { monoRepoLibraryCodeOverride } from './overrides/library-code-config';
 import { routerPathParamFileOverride } from './overrides/router-path-param-file-config';
@@ -36,17 +36,17 @@ export const base: OxlintConfig = {
     'unicorn',
   ],
   rules: {
-    ...eslintRuleMap,
-    ...importRuleMap,
-    ...jsdocRuleMap,
-    ...jsxA11yRuleMap,
-    ...nodeRuleMap,
-    ...oxcRuleMap,
-    ...promiseRuleMap,
-    ...reactRuleMap,
-    ...reactPerfRuleMap,
-    ...typeScriptRuleMap,
-    ...unicornRuleMap,
+    ...eslintDummyRuleMap,
+    ...importDummyRuleMap,
+    ...jsdocDummyRuleMap,
+    ...jsxA11yDummyRuleMap,
+    ...nodeDummyRuleMap,
+    ...oxcDummyRuleMap,
+    ...promiseDummyRuleMap,
+    ...reactDummyRuleMap,
+    ...reactPerfDummyRuleMap2,
+    ...typeScriptDummyRuleMap,
+    ...unicornDummyRuleMap,
   },
   overrides: [
     configFileOverride,

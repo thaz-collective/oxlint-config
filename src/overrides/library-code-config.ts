@@ -1,6 +1,6 @@
 import type { DummyRuleMap, OxlintOverride } from 'oxlint';
 
-export const libraryCodeDummyRuleMap = {
+export const libraryCodeDummyRuleMap: DummyRuleMap = {
   // In library code we may need default exports for other libraries
   'import/no-default-export': 'off',
 
@@ -20,7 +20,7 @@ export const libraryCodeDummyRuleMap = {
 
   // In library code there may be private methods marked with underscore outside our control (valibot)
   'eslint/no-underscore-dangle': 'off',
-} as const satisfies DummyRuleMap;
+} as const;
 
 export const monoRepoLibraryCodeOverride: OxlintOverride = {
   files: ['**/packages/**/src/**/*.{ts,tsx}', '**/tooling/**/src/**/*.{ts,tsx}'],

@@ -3,7 +3,7 @@ import type { DummyRuleMap } from 'oxlint';
 /**
  * All Correctness Rule Map for TypeScript configured - Error By Default with customizations
  */
-export const typeScriptCorrectnessDummyRuleMap = {
+export const typeScriptCorrectnessDummyRuleMap: DummyRuleMap = {
   // typescript/return-await, unicorn/no-unnecessary-await
   'typescript/await-thenable': ['error'],
   // eslint/no-delete-var, typescript/no-dynamic-delete
@@ -55,22 +55,22 @@ export const typeScriptCorrectnessDummyRuleMap = {
   'typescript/triple-slash-reference': ['error'],
   // oxc/no-this-in-exported-function, react/no-this-in-sfc
   'typescript/unbound-method': ['error'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * All Nursery Rule Map for TypeScript configured - Off By Default with customizations
  */
-export const typeScriptNurseryDummyRuleMap = {
+export const typeScriptNurseryDummyRuleMap: DummyRuleMap = {
   // eslint/no-constant-binary-expression, eslint/no-constant-condition, oxc/bad-object-literal-comparison
   'typescript/no-unnecessary-condition': ['off'],
   // eslint/no-unsafe-optional-chaining, oxc/no-optional-chaining, typescript/no-non-null-asserted-optional-chain
   'typescript/prefer-optional-chain': ['off'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * All Pedantic Rule Map for TypeScript configured - Off By Default with customizations
  */
-export const typeScriptPedanticDummyRuleMap = {
+export const typeScriptPedanticDummyRuleMap: DummyRuleMap = {
   // react/rule-suppression, typescript/ban-tslint-comment, typescript/prefer-ts-expect-error, unicorn/no-abusive-eslint-disable
   'typescript/ban-ts-comment': [
     'error',
@@ -135,19 +135,19 @@ export const typeScriptPedanticDummyRuleMap = {
   'typescript/strict-void-return': ['error'],
   // eslint/default-case, eslint/default-case-last
   'typescript/switch-exhaustiveness-check': ['error', { considerDefaultExhaustiveForUnions: true }],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * All Perf Rule Map for TypeScript configured - Error By Default with customizations
  *
  * Currently, there are no rules here
  */
-export const typeScriptPerfDummyRuleMap = {} as const satisfies DummyRuleMap;
+export const typeScriptPerformanceDummyRuleMap: DummyRuleMap = {} as const;
 
 /**
  * All Restriction Rule Map for TypeScript configured - Off By Default with customizations
  */
-export const typeScriptRestrictionDummyRuleMap = {
+export const typeScriptRestrictionDummyRuleMap: DummyRuleMap = {
   // typescript/explicit-module-boundary-types, typescript/no-inferrable-types
   'typescript/explicit-function-return-type': ['off'],
   'typescript/explicit-member-accessibility': ['off'],
@@ -181,12 +181,12 @@ export const typeScriptRestrictionDummyRuleMap = {
   'typescript/promise-function-async': ['error'],
   // unicorn/catch-error-name, unicorn/prefer-optional-catch-binding
   'typescript/use-unknown-in-catch-callback-variable': ['error'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * All Style Rule Map for TypeScript configured - Off By Default with customizations
  */
-export const typeScriptStyleDummyRuleMap = {
+export const typeScriptStyleDummyRuleMap: DummyRuleMap = {
   // typescript/unified-signatures
   'typescript/adjacent-overload-signatures': ['error'],
   'typescript/array-type': ['error'],
@@ -229,12 +229,12 @@ export const typeScriptStyleDummyRuleMap = {
   'typescript/prefer-string-starts-ends-with': ['error'],
   // typescript/adjacent-overload-signatures
   'typescript/unified-signatures': ['error'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * All Suspicious Rule Map for TypeScript configured - Error By Default with customizations
  */
-export const typeScriptSuspiciousDummyRuleMap = {
+export const typeScriptSuspiciousDummyRuleMap: DummyRuleMap = {
   // eslint/array-callback-return, eslint/getter-return, promise/always-return
   'typescript/consistent-return': ['error'],
   // typescript/no-extra-non-null-assertion, typescript/no-non-null-asserted-nullish-coalescing, typescript/no-non-null-asserted-optional-chain, typescript/no-non-null-assertion, typescript/non-nullable-type-assertion-style
@@ -265,16 +265,16 @@ export const typeScriptSuspiciousDummyRuleMap = {
   'typescript/no-unsafe-enum-comparison': ['error'],
   // typescript/consistent-type-assertions, typescript/no-unnecessary-type-assertion, typescript/non-nullable-type-assertion-style, typescript/prefer-as-const
   'typescript/no-unsafe-type-assertion': ['error'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * Rule Map for TypeScript
  */
-export const typeScriptRuleMap = {
+export const typeScriptDummyRuleMap: DummyRuleMap = {
   ...typeScriptCorrectnessDummyRuleMap,
   ...typeScriptPedanticDummyRuleMap,
-  ...typeScriptPerfDummyRuleMap,
+  ...typeScriptPerformanceDummyRuleMap,
   ...typeScriptRestrictionDummyRuleMap,
   ...typeScriptStyleDummyRuleMap,
   ...typeScriptSuspiciousDummyRuleMap,
-} as const satisfies DummyRuleMap;
+} as const;

@@ -5,33 +5,33 @@ import type { DummyRuleMap } from 'oxlint';
  *
  * Currently, there are no rules here
  */
-export const nodeCorrectnessDummyRuleMap = {} as const satisfies DummyRuleMap;
+export const nodeCorrectnessDummyRuleMap: DummyRuleMap = {} as const;
 
 /**
  * All Nursery Rule Map for Node configured - Off By Default with customizations
  *
  * Currently, there are no rules here
  */
-export const nodeNurseryDummyRuleMap = {} as const satisfies DummyRuleMap;
+export const nodeNurseryDummyRuleMap: DummyRuleMap = {} as const;
 
 /**
  * All Pedantic Rule Map for Node configured - Off By Default with customizations
  *
  * Currently, there are no rules here
  */
-export const nodePedanticDummyRuleMap = {} as const satisfies DummyRuleMap;
+export const nodePedanticDummyRuleMap: DummyRuleMap = {} as const;
 
 /**
  * All Perf Rule Map for Node configured - Error By Default with customizations
  *
  * Currently, there are no rules here
  */
-export const nodePerfDummyRuleMap = {} as const satisfies DummyRuleMap;
+export const nodePerformanceDummyRuleMap: DummyRuleMap = {} as const;
 
 /**
  * All Restriction Rule Map for Node configured - Off By Default with customizations
  */
-export const nodeRestrictionDummyRuleMap = {
+export const nodeRestrictionDummyRuleMap: DummyRuleMap = {
   // node/callback-return, promise/no-callback-in-promise, promise/no-promise-in-callback, promise/prefer-await-to-callbacks
   'node/handle-callback-err': ['off'],
   // import/no-dynamic-require, node/global-require, node/no-mixed-requires, typescript/no-require-imports
@@ -42,12 +42,12 @@ export const nodeRestrictionDummyRuleMap = {
   'node/no-process-env': ['error'],
   // unicorn/prefer-top-level-await
   'node/no-top-level-await': ['off'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * All Style Rule Map for Node configured - Off By Default with customizations
  */
-export const nodeStyleDummyRuleMap = {
+export const nodeStyleDummyRuleMap: DummyRuleMap = {
   // node/handle-callback-err, promise/no-callback-in-promise, promise/no-promise-in-callback, promise/prefer-await-to-callbacks
   'node/callback-return': ['off'],
   // node/no-exports-assign
@@ -57,24 +57,24 @@ export const nodeStyleDummyRuleMap = {
   // import/no-dynamic-require, node/global-require, node/no-new-require, typescript/no-require-imports
   'node/no-mixed-requires': ['off'],
   'node/no-sync': ['off'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * All Suspicious Rule Map for Node configured - Error By Default with customizations
  */
-export const nodeSuspiciousDummyRuleMap = {
+export const nodeSuspiciousDummyRuleMap: DummyRuleMap = {
   // node/exports-style
   'node/no-exports-assign': ['error'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * Rule Map for Node
  */
-export const nodeRuleMap = {
+export const nodeDummyRuleMap: DummyRuleMap = {
   ...nodeCorrectnessDummyRuleMap,
   ...nodePedanticDummyRuleMap,
-  ...nodePerfDummyRuleMap,
+  ...nodePerformanceDummyRuleMap,
   ...nodeRestrictionDummyRuleMap,
   ...nodeStyleDummyRuleMap,
   ...nodeSuspiciousDummyRuleMap,
-} as const satisfies DummyRuleMap;
+} as const;

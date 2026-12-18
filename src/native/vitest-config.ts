@@ -3,7 +3,7 @@ import type { DummyRuleMap } from 'oxlint';
 /**
  * All Correctness Rule Map for Vitest configured - Error By Default with customizations
  */
-export const vitestCorrectnessDummyRuleMap = {
+export const vitestCorrectnessDummyRuleMap: DummyRuleMap = {
   // vitest/no-standalone-expect, vitest/prefer-expect-assertions
   'vitest/expect-expect': ['error'],
   // vitest/no-mocks-import, vitest/prefer-import-in-mock
@@ -37,41 +37,41 @@ export const vitestCorrectnessDummyRuleMap = {
   'vitest/valid-title': ['error'],
   // vitest/prefer-todo
   'vitest/warn-todo': ['error'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * All Nursery Rule Map for Vitest configured - Off By Default with customizations
  *
  * Currently, there are no rules here
  */
-export const vitestNurseryDummyRuleMap = {} as const satisfies DummyRuleMap;
+export const vitestNurseryDummyRuleMap: DummyRuleMap = {} as const;
 
 /**
  * All Pedantic Rule Map for Vitest configured - Off By Default with customizations
  */
-export const vitestPedanticDummyRuleMap = {
+export const vitestPedanticDummyRuleMap: DummyRuleMap = {
   // vitest/no-conditional-expect, vitest/no-conditional-tests
   'vitest/no-conditional-in-test': ['error'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * All Perf Rule Map for Vitest configured - Error By Default with customizations
  *
  * Currently, there are no rules here
  */
-export const vitestPerfDummyRuleMap = {} as const satisfies DummyRuleMap;
+export const vitestPerformanceDummyRuleMap: DummyRuleMap = {} as const;
 
 /**
  * All Restriction Rule Map for Vitest configured - Off By Default with customizations
  */
-export const vitestRestrictionDummyRuleMap = {
+export const vitestRestrictionDummyRuleMap: DummyRuleMap = {
   'vitest/require-test-timeout': ['off'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * All Style Rule Map for Vitest configured - Off By Default with customizations
  */
-export const vitestStyleDummyRuleMap = {
+export const vitestStyleDummyRuleMap: DummyRuleMap = {
   // vitest/prefer-each
   'vitest/consistent-each-for': ['error'],
   // react/jsx-filename-extension, unicorn/filename-case
@@ -171,24 +171,24 @@ export const vitestStyleDummyRuleMap = {
   'vitest/require-hook': ['off'],
   // vitest/max-nested-describe, vitest/valid-describe-callback
   'vitest/require-top-level-describe': ['error'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * All Suspicious Rule Map for Vitest configured - Error By Default with customizations
  */
-export const vitestSuspiciousDummyRuleMap = {
+export const vitestSuspiciousDummyRuleMap: DummyRuleMap = {
   // vitest/no-disabled-tests, vitest/no-focused-tests, vitest/no-test-prefixes
   'vitest/no-commented-out-tests': ['error'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * Rule Map for Vitest
  */
-export const vitestRuleMap = {
+export const vitestDummyRuleMap: DummyRuleMap = {
   ...vitestCorrectnessDummyRuleMap,
   ...vitestPedanticDummyRuleMap,
-  ...vitestPerfDummyRuleMap,
+  ...vitestPerformanceDummyRuleMap,
   ...vitestRestrictionDummyRuleMap,
   ...vitestStyleDummyRuleMap,
   ...vitestSuspiciousDummyRuleMap,
-} as const satisfies DummyRuleMap;
+} as const;

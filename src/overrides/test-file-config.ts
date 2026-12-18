@@ -1,12 +1,12 @@
 import type { DummyRuleMap, OxlintOverride } from 'oxlint';
 
-import { vitestRuleMap } from '#src/native/vitest-config';
+import { vitestDummyRuleMap } from '#src/native/vitest-config';
 
 /**
  * Rule Map for test files
  */
 export const testFileDummyRuleMap: DummyRuleMap = {
-  ...vitestRuleMap,
+  ...vitestDummyRuleMap,
 
   'eslint/no-empty-pattern': 'off',
 

@@ -3,7 +3,7 @@ import type { DummyRuleMap } from 'oxlint';
 /**
  * All Correctness Rule Map for jsx-a11y configured - Error By Default with customizations
  */
-export const jsxA11yCorrectnessDummyRuleMap = {
+export const jsxA11yCorrectnessDummyRuleMap: DummyRuleMap = {
   // jsx-a11y/img-redundant-alt
   'jsx-a11y/alt-text': ['error'],
   // jsx-a11y/anchor-ambiguous-text, jsx-a11y/anchor-is-valid, jsx-a11y/heading-has-content
@@ -69,59 +69,59 @@ export const jsxA11yCorrectnessDummyRuleMap = {
   'jsx-a11y/scope': ['error'],
   // jsx-a11y/aria-activedescendant-has-tabindex, jsx-a11y/no-noninteractive-tabindex
   'jsx-a11y/tabindex-no-positive': ['error'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * All Nursery Rule Map for jsx-a11y configured - Off By Default with customizations
  *
  * Currently, there are no rules here
  */
-export const jsxA11yNurseryDummyRuleMap = {} as const satisfies DummyRuleMap;
+export const jsxA11yNurseryDummyRuleMap: DummyRuleMap = {} as const;
 
 /**
  * All Pedantic Rule Map for jsx-a11y configured - Off By Default with customizations
  *
  * Currently, there are no rules here
  */
-export const jsxA11yPedanticDummyRuleMap = {} as const satisfies DummyRuleMap;
+export const jsxA11yPedanticDummyRuleMap: DummyRuleMap = {} as const;
 
 /**
  * All Perf Rule Map for jsx-a11y configured - Error By Default with customizations
  *
  * Currently, there are no rules here
  */
-export const jsxA11yPerfDummyRuleMap = {} as const satisfies DummyRuleMap;
+export const jsxA11yPerformanceDummyRuleMap: DummyRuleMap = {} as const;
 
 /**
  * All Restriction Rule Map for jsx-a11y configured - Off By Default with customizations
  */
-export const jsxA11yRestrictionDummyRuleMap = {
+export const jsxA11yRestrictionDummyRuleMap: DummyRuleMap = {
   // jsx-a11y/anchor-has-content, jsx-a11y/anchor-is-valid
   'jsx-a11y/anchor-ambiguous-text': ['off'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * All Style Rule Map for jsx-a11y configured - Off By Default with customizations
  *
  * Currently, there are no rules here
  */
-export const jsxA11yStyleDummyRuleMap = {} as const satisfies DummyRuleMap;
+export const jsxA11yStyleDummyRuleMap: DummyRuleMap = {} as const;
 
 /**
  * All Suspicious Rule Map for jsx-a11y configured - Error By Default with customizations
  *
  * Currently, there are no rules here
  */
-export const jsxA11ySuspiciousDummyRuleMap = {} as const satisfies DummyRuleMap;
+export const jsxA11ySuspiciousDummyRuleMap: DummyRuleMap = {} as const;
 
 /**
  * Rule Map for jsx-a11y
  */
-export const jsxA11yRuleMap = {
+export const jsxA11yDummyRuleMap: DummyRuleMap = {
   ...jsxA11yCorrectnessDummyRuleMap,
   ...jsxA11yPedanticDummyRuleMap,
-  ...jsxA11yPerfDummyRuleMap,
+  ...jsxA11yPerformanceDummyRuleMap,
   ...jsxA11yRestrictionDummyRuleMap,
   ...jsxA11yStyleDummyRuleMap,
   ...jsxA11ySuspiciousDummyRuleMap,
-} as const satisfies DummyRuleMap;
+} as const;

@@ -3,7 +3,7 @@ import type { DummyRuleMap } from 'oxlint';
 /**
  * All Correctness Rule Map for React configured - Error By Default with customizations
  */
-export const reactCorrectnessDummyRuleMap = {
+export const reactCorrectnessDummyRuleMap: DummyRuleMap = {
   'react/error-boundaries': ['error'],
   // react/exhaustive-effect-dependencies, react/memo-dependencies
   'react/exhaustive-deps': ['error'],
@@ -64,19 +64,19 @@ export const reactCorrectnessDummyRuleMap = {
   'react/void-dom-elements-no-children': ['error'],
   // react/preserve-manual-memoization, react/use-memo
   'react/void-use-memo': ['error'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * All Nursery Rule Map for React configured - Off By Default with customizations
  */
-export const reactNurseryDummyRuleMap = {
+export const reactNurseryDummyRuleMap: DummyRuleMap = {
   'react/require-render-return': ['off'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * All Pedantic Rule Map for React configured - Off By Default with customizations
  */
-export const reactPedanticDummyRuleMap = {
+export const reactPedanticDummyRuleMap: DummyRuleMap = {
   // react/button-has-type, react/no-unknown-property, react/style-prop-object
   'react/checked-requires-onchange-or-readonly': ['error'],
   'react/display-name': ['off'],
@@ -88,12 +88,12 @@ export const reactPedanticDummyRuleMap = {
   'react/no-unescaped-entities': ['error'],
   // react/hooks
   'react/rules-of-hooks': ['error'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * All Perf Rule Map for React configured - Error By Default with customizations
  */
-export const reactPerfDummyRuleMap = {
+export const reactPerformanceDummyRuleMap: DummyRuleMap = {
   // react-perf/jsx-no-jsx-as-prop, react-perf/jsx-no-new-array-as-prop, react-perf/jsx-no-new-function-as-prop, react-perf/jsx-no-new-object-as-prop, react/no-object-type-as-default-prop
   'react/jsx-no-constructed-context-values': ['error'],
   // react/jsx-key
@@ -102,12 +102,12 @@ export const reactPerfDummyRuleMap = {
   'react/no-deriving-state-in-effects': ['error'],
   // react-perf/jsx-no-jsx-as-prop, react-perf/jsx-no-new-array-as-prop, react-perf/jsx-no-new-function-as-prop, react-perf/jsx-no-new-object-as-prop, react/jsx-no-constructed-context-values
   'react/no-object-type-as-default-prop': ['error'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * All Restriction Rule Map for React configured - Off By Default with customizations
  */
-export const reactRestrictionDummyRuleMap = {
+export const reactRestrictionDummyRuleMap: DummyRuleMap = {
   // react/checked-requires-onchange-or-readonly, react/no-unknown-property, react/style-prop-object
   'react/button-has-type': ['error'],
   // react/forbid-dom-props, react/forbid-elements
@@ -147,12 +147,12 @@ export const reactRestrictionDummyRuleMap = {
   'react/todo': ['error'],
   // react/incompatible-library, react/invariant, react/rule-suppression, react/syntax, react/todo
   'react/unsupported-syntax': ['error'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * All Style Rule Map for React configured - Off By Default with customizations
  */
-export const reactStyleDummyRuleMap = {
+export const reactStyleDummyRuleMap: DummyRuleMap = {
   // eslint/func-style, eslint/prefer-arrow-callback, react/prefer-es6-class, react/prefer-function-component
   'react/function-component-definition': ['off'],
   'react/hook-use-state': ['error'],
@@ -177,12 +177,12 @@ export const reactStyleDummyRuleMap = {
   'react/self-closing-comp': ['error'],
   // typescript/class-literal-property-style, unicorn/prefer-class-fields
   'react/state-in-constructor': ['off'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * All Suspicious Rule Map for React configured - Error By Default with customizations
  */
-export const reactSuspiciousDummyRuleMap = {
+export const reactSuspiciousDummyRuleMap: DummyRuleMap = {
   // eslint/new-cap, react/jsx-pascal-case
   'react/capitalized-calls': ['error'],
   // react/exhaustive-deps, react/memo-dependencies
@@ -204,16 +204,16 @@ export const reactSuspiciousDummyRuleMap = {
   'react/react-in-jsx-scope': ['off'],
   // react/button-has-type, react/checked-requires-onchange-or-readonly, react/no-unknown-property
   'react/style-prop-object': ['error'],
-} as const satisfies DummyRuleMap;
+} as const;
 
 /**
  * Rule Map for React
  */
-export const reactRuleMap = {
+export const reactDummyRuleMap: DummyRuleMap = {
   ...reactCorrectnessDummyRuleMap,
   ...reactPedanticDummyRuleMap,
-  ...reactPerfDummyRuleMap,
+  ...reactPerformanceDummyRuleMap,
   ...reactRestrictionDummyRuleMap,
   ...reactStyleDummyRuleMap,
   ...reactSuspiciousDummyRuleMap,
-} as const satisfies DummyRuleMap;
+} as const;
