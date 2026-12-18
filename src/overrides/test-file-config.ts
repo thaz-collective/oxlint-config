@@ -8,17 +8,17 @@ import { vitestDummyRuleMap } from '#src/native/vitest-config';
 export const testFileDummyRuleMap: DummyRuleMap = {
   ...vitestDummyRuleMap,
 
-  'eslint/no-empty-pattern': 'off',
+  'eslint/no-empty-pattern': ['off'],
 
-  'import/no-default-export': 'off',
+  'import/no-default-export': ['off'],
 
-  'promise/avoid-new': 'off',
+  'promise/avoid-new': ['off'],
 
-  'typescript/no-unsafe-argument': 'off',
-  'typescript/no-unsafe-assignment': 'off',
+  'typescript/no-unsafe-argument': ['off'],
+  'typescript/no-unsafe-assignment': ['off'],
 
-  'unicorn/consistent-function-scoping': 'off',
-  'unicorn/no-useless-undefined': 'off',
+  'unicorn/consistent-function-scoping': ['off'],
+  'unicorn/no-useless-undefined': ['off'],
 };
 
 export const testFileOverride: OxlintOverride = {
