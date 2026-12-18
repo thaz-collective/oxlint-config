@@ -16,11 +16,12 @@ import { monoRepoLibraryCodeOverride } from './overrides/library-code-config';
 import { routerPathParamFileOverride } from './overrides/router-path-param-file-config';
 import { storyBookOverride } from './overrides/storybook-config';
 import { testFileOverride } from './overrides/test-file-config';
-import { envConfig, categoryConfig } from './util/base-options';
+import { envConfig, categoryConfig, optionsConfig } from './util/base-options';
 
 export const base: OxlintConfig = {
   categories: categoryConfig,
   env: envConfig,
+  options: optionsConfig,
   ignorePatterns: ['**/route-tree.gen.ts', '**/.content-collections/**'],
   plugins: [
     'eslint',
