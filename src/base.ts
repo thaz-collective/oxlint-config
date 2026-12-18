@@ -25,7 +25,19 @@ export const base: OxlintConfig = {
     '.claude/**',
     '.opencode/**',
     '.pi/**',
+
+    'build/**',
+    'dist/**',
+    '.output/**',
+    '.tanstack/**',
+    '.tanstack-start/**',
+
+    'pnpm-lock.yaml',
+
     '**/.content-collections/**',
+
+    '**/project.inlang/**',
+
     '**/route-tree.gen.ts',
   ],
   plugins: [
