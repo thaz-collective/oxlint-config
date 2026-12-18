@@ -6,5 +6,5 @@ export const jsPluginTanStackRouterPluginEntry: ExternalPluginEntry = {
 };
 
 export const jsPluginTanStackRouterDummyRuleMap: DummyRuleMap = {
-  'js-plugin-tanstack-router/create-route-property-order': 'error',
+  'js-plugin-tanstack-router/create-route-property-order': ['error'],
 };

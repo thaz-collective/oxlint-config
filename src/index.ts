@@ -15,6 +15,7 @@ export * from './native/vitest-config';
 
 export * from './js-plugin/js-plugin-tanstack-query';
 export * from './js-plugin/js-plugin-tanstack-router';
+export * from './js-plugin/js-plugin-thaz-collective';
 export * from './js-plugin/js-plugin-vite-plus';
 
 export * from './overrides/config-file-config';

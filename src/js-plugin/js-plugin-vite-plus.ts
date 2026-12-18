@@ -6,5 +6,5 @@ export const jsPluginVitePlusPluginEntry: ExternalPluginEntry = {
 };
 
 export const jsPluginVitePlusDummyRuleMap: DummyRuleMap = {
-  'vite-plus/prefer-vite-plus-imports': 'error',
+  'vite-plus/prefer-vite-plus-imports': ['error'],
 };

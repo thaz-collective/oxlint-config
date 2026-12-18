@@ -6,11 +6,11 @@ export const jsPluginTanStackQueryPluginEntry: ExternalPluginEntry = {
 };
 
 export const jsPluginTanStackQueryDummyRuleMap: DummyRuleMap = {
-  'js-plugin-tanstack-query/exhaustive-deps': 'error',
-  'js-plugin-tanstack-query/no-rest-destructuring': 'error',
-  'js-plugin-tanstack-query/stable-query-client': 'error',
-  'js-plugin-tanstack-query/no-unstable-deps': 'error',
-  'js-plugin-tanstack-query/infinite-query-property-order': 'error',
-  'js-plugin-tanstack-query/no-void-query-fn': 'error',
-  'js-plugin-tanstack-query/mutation-property-order': 'error',
+  'js-plugin-tanstack-query/exhaustive-deps': ['error'],
+  'js-plugin-tanstack-query/no-rest-destructuring': ['error'],
+  'js-plugin-tanstack-query/stable-query-client': ['error'],
+  'js-plugin-tanstack-query/no-unstable-deps': ['error'],
+  'js-plugin-tanstack-query/infinite-query-property-order': ['error'],
+  'js-plugin-tanstack-query/no-void-query-fn': ['error'],
+  'js-plugin-tanstack-query/mutation-property-order': ['error'],
 };
