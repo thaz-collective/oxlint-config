@@ -128,32 +128,40 @@ export const queryOptionsRequireKeyFactory = defineRule({
       paramNotInKey: "'{{name}}' accepts '{{param}}' but it is not included in the queryKey.",
     },
   },
-  // Purely structural - no per-file import/path state - so even though
-  // `createOnce` only builds this visitor once for the whole run, nothing
-  // here can go stale between files.
+  // `createOnce` only builds this visitor once for the whole run. The rule is
+  // purely structural, so the only per-file state is its options, which are
+  // (re)read in `before`.
   createOnce(context) {
-    const [rawOptions] = context.options;
     let checkKeyReference = true;
     let checkParams = true;
 
-    // `rawOptions` is a JsonValue (object | array | string | number | boolean
-    // | null); narrowing it down to "a plain options object" via typeof/
-    // Array.isArray checks (rather than an `as` cast) keeps this type-safe -
-    // TS narrows it to JsonObject on its own once the other branches are ruled out.
-    if (typeof rawOptions === 'object' && rawOptions !== null && !Array.isArray(rawOptions)) {
-      const checkKeyReferenceValue = rawOptions['checkKeyReference'];
-      const checkParamsValue = rawOptions['checkParams'];
-
-      if (typeof checkKeyReferenceValue === 'boolean') {
-        checkKeyReference = checkKeyReferenceValue;
-      }
-
-      if (typeof checkParamsValue === 'boolean') {
-        checkParams = checkParamsValue;
-      }
-    }
-
     return {
+      before() {
+        // `context.options` is null while `createOnce` runs (no file or config
+        // exists yet), so it can only be read here. Options can also differ per
+        // file via config overrides, hence resetting to the defaults first.
+        const [rawOptions] = context.options;
+        checkKeyReference = true;
+        checkParams = true;
+
+        // `rawOptions` is a JsonValue (object | array | string | number | boolean
+        // | null); narrowing it down to "a plain options object" via typeof/
+        // Array.isArray checks (rather than an `as` cast) keeps this type-safe -
+        // TS narrows it to JsonObject on its own once the other branches are ruled out.
+        if (typeof rawOptions === 'object' && rawOptions !== null && !Array.isArray(rawOptions)) {
+          const checkKeyReferenceValue = rawOptions['checkKeyReference'];
+          const checkParamsValue = rawOptions['checkParams'];
+
+          if (typeof checkKeyReferenceValue === 'boolean') {
+            checkKeyReference = checkKeyReferenceValue;
+          }
+
+          if (typeof checkParamsValue === 'boolean') {
+            checkParams = checkParamsValue;
+          }
+        }
+      },
+
       // Inspect the object literal as a whole so we can see all sibling
       // properties at once (e.g. that `getPosts` lives next to
       // `getPostsQueryOptions`).

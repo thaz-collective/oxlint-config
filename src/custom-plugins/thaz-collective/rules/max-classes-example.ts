@@ -20,7 +20,6 @@ export const maxClassesExample = defineRule({
         // Reset counter before traversing AST of each file
         classCount = 0;
       },
-      // Same as before
       ClassDeclaration(node) {
         classCount++;
         if (classCount === 6) {

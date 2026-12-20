@@ -33,22 +33,8 @@ export const requireQueryOptions = defineRule({
   // which DOES run once per file, or bindings from an earlier file would
   // leak into every file after it.
   createOnce(context) {
-    const [rawOptions] = context.options;
+    // Reassigned per file inside `before`.
     let requireFactoryCall = true;
-
-    // `rawOptions` is a JsonValue (object | array | string | number | boolean
-    // | null); narrowing it down to "a plain options object" via typeof/
-    // Array.isArray checks (rather than an `as` cast) keeps this type-safe -
-    // TS narrows it to JsonObject on its own once the other branches are ruled out.
-    // Rule options are fixed for the whole run, so (unlike the state below)
-    // this only needs to be parsed once, here.
-    if (typeof rawOptions === 'object' && rawOptions !== null && !Array.isArray(rawOptions)) {
-      const value = rawOptions['requireFactoryCall'];
-
-      if (typeof value === 'boolean') {
-        requireFactoryCall = value;
-      }
-    }
 
     // local import name -> real hook name, e.g. `uq` -> `useQuery` for
     // `import { useQuery as uq } from '@tanstack/react-query'`.
@@ -62,6 +48,24 @@ export const requireQueryOptions = defineRule({
       before() {
         localHookNames = new Map();
         namespaceLocalName = null;
+
+        // `context.options` is null while `createOnce` runs (no file or config
+        // exists yet), so it can only be read here. Options can also differ per
+        // file via config overrides, hence resetting to the defaults first.
+        const [rawOptions] = context.options;
+        requireFactoryCall = true;
+
+        // `rawOptions` is a JsonValue (object | array | string | number | boolean
+        // | null); narrowing it down to "a plain options object" via typeof/
+        // Array.isArray checks (rather than an `as` cast) keeps this type-safe -
+        // TS narrows it to JsonObject on its own once the other branches are ruled out.
+        if (typeof rawOptions === 'object' && rawOptions !== null && !Array.isArray(rawOptions)) {
+          const value = rawOptions['requireFactoryCall'];
+
+          if (typeof value === 'boolean') {
+            requireFactoryCall = value;
+          }
+        }
       },
 
       ImportDeclaration(node) {
