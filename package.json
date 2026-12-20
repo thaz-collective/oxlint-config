@@ -1,6 +1,6 @@
 {
   "name": "@thaz/oxlint-config",
-  "version": "1.0.0-rc.5",
+  "version": "1.0.0-rc.6",
   "description": "Oxlint configuration for applications and libraries in the thaz collective namespace",
   "keywords": [
     "config",
