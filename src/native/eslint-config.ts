@@ -41,7 +41,12 @@ export const eslintCorrectnessDummyRuleMap: DummyRuleMap = {
   'eslint/no-duplicate-case': ['error'],
   // eslint/no-control-regex, eslint/no-invalid-regexp, eslint/no-misleading-character-class, eslint/no-useless-backreference
   'eslint/no-empty-character-class': ['error'],
-  'eslint/no-empty-pattern': ['error'],
+  'eslint/no-empty-pattern': [
+    'error',
+    {
+      allowObjectPatternsAsParameters: true,
+    },
+  ],
   'eslint/no-empty-static-block': ['error'],
   // eslint/no-implied-eval, eslint/no-new-func, typescript/no-implied-eval
   'eslint/no-eval': ['error'],

@@ -17,7 +17,12 @@ export const vitestCorrectnessDummyRuleMap: DummyRuleMap = {
   // vitest/no-commented-out-tests, vitest/no-disabled-tests, vitest/no-test-prefixes
   'vitest/no-focused-tests': ['error'],
   // vitest/expect-expect, vitest/prefer-expect-assertions
-  'vitest/no-standalone-expect': ['error', { additionalTestBlockFunctions: ['test.for'] }],
+  'vitest/no-standalone-expect': [
+    'error',
+    {
+      additionalTestBlockFunctions: ['extendedTest', 'extendedTest.for'],
+    },
+  ],
   // vitest/no-interpolation-in-snapshots, vitest/no-large-snapshots, vitest/require-local-test-context-for-concurrent-snapshots
   'vitest/prefer-snapshot-hint': ['error'],
   // vitest/no-unneeded-async-expect-function, vitest/prefer-expect-resolves, vitest/valid-expect, vitest/valid-expect-in-promise
